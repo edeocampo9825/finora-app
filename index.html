@@ -11,27 +11,59 @@
   <meta name="apple-mobile-web-app-title" content="Finora" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="theme-color" content="#F5F2EB" />
+  <meta name="theme-color" id="metaThemeColor" content="#F5F2EB" />
 
   <style>
     :root {
       --bg: #F5F2EB;
-      --glass: rgba(255, 255, 255, 0.56);
-      --glass-strong: rgba(250, 248, 243, 0.82);
-      --glass-popover: rgba(252, 250, 246, 0.90);
-      --glass-rim: rgba(255, 255, 255, 0.85);
+      --glass: rgba(255, 255, 255, 0.58);
+      --glass-strong: rgba(250, 248, 243, 0.84);
+      --glass-popover: rgba(252, 250, 246, 0.94);
+      --glass-rim: rgba(255, 255, 255, 0.88);
       --glass-border: rgba(45, 66, 50, 0.11);
+      --hero-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.76) 0%, rgba(235, 231, 221, 0.60) 100%);
+      --sheet-bg: rgba(247, 244, 237, 0.94);
+      --dock-bg: rgba(252, 250, 245, 0.80);
+      --input-bg: rgba(255, 255, 255, 0.78);
+      --chip-bg: rgba(255, 255, 255, 0.68);
       --primary: #2D4232;
       --primary-deep: #1F3023;
       --sage: #587860;
-      --sage-soft: rgba(45, 66, 50, 0.10);
+      --sage-soft: rgba(45, 66, 50, 0.09);
       --text: #1B231D;
       --muted: #646E66;
       --danger: #B23B3B;
-      --danger-soft: rgba(178, 59, 59, 0.10);
+      --danger-soft: rgba(178, 59, 59, 0.11);
+      --success: #2B7A4B;
+      --success-soft: rgba(61, 153, 92, 0.14);
       --white: #FFFFFF;
       --spring: cubic-bezier(0.32, 0.72, 0, 1);
       --spring-bounce: cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #080B09;
+      --glass: rgba(20, 28, 22, 0.78);
+      --glass-strong: rgba(16, 23, 18, 0.90);
+      --glass-popover: rgba(22, 31, 24, 0.96);
+      --glass-rim: rgba(255, 255, 255, 0.10);
+      --glass-border: rgba(168, 192, 173, 0.14);
+      --hero-bg: linear-gradient(145deg, rgba(26, 37, 29, 0.88) 0%, rgba(13, 19, 15, 0.92) 100%);
+      --sheet-bg: rgba(15, 21, 17, 0.96);
+      --dock-bg: rgba(18, 25, 20, 0.86);
+      --input-bg: rgba(26, 36, 29, 0.88);
+      --chip-bg: rgba(26, 36, 29, 0.78);
+      --primary: #3C6647;
+      --primary-deep: #EDF5EF;
+      --sage: #8BB896;
+      --sage-soft: rgba(139, 184, 150, 0.12);
+      --text: #EFF4F0;
+      --muted: #8E9C92;
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --success: #4ADE80;
+      --success-soft: rgba(74, 222, 128, 0.15);
+      --white: #FFFFFF;
     }
 
     * {
@@ -51,10 +83,11 @@
       min-height: 100vh;
       background-color: var(--bg);
       color: var(--text);
-      padding: calc(18px + env(safe-area-inset-top)) 18px calc(108px + env(safe-area-inset-bottom));
+      padding: calc(18px + env(safe-area-inset-top)) 18px calc(114px + env(safe-area-inset-bottom));
       max-width: 520px;
       margin-inline: auto;
       overflow-x: hidden;
+      transition: background-color 0.28s ease, color 0.28s ease;
     }
 
     /* GPU-composited ambient Liquid Glass backdrop (prevents 120Hz scroll repaints) */
@@ -73,6 +106,13 @@
       backface-visibility: hidden;
     }
 
+    [data-theme="dark"] body::before {
+      background-image:
+        radial-gradient(circle at 14% 8%, rgba(45, 82, 55, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 88% 24%, rgba(30, 52, 37, 0.20) 0%, transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(36, 66, 44, 0.16) 0%, transparent 52%);
+    }
+
     /* Liquid Glass Utility */
     .liquid-glass {
       background: var(--glass);
@@ -81,7 +121,7 @@
       border: 1px solid var(--glass-border);
       box-shadow:
         inset 0 1px 1px var(--glass-rim),
-        0 8px 24px rgba(31, 48, 35, 0.06);
+        0 8px 24px rgba(15, 24, 18, 0.06);
     }
 
     /* Tactile Spring Press */
@@ -120,13 +160,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 18px;
       animation: fadeSlideUp 0.45s var(--spring) both;
     }
 
     .greeting {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 700;
       letter-spacing: -0.5px;
       margin: 0 0 3px;
@@ -141,12 +181,13 @@
 
     .header-actions {
       display: flex;
-      gap: 8px;
+      gap: 7px;
+      flex-shrink: 0;
     }
 
     .glass-icon-btn {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
@@ -158,15 +199,15 @@
     .hero-card {
       position: relative;
       border-radius: 28px;
-      padding: 22px;
-      margin-bottom: 22px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(235, 231, 221, 0.58) 100%);
+      padding: 20px;
+      margin-bottom: 20px;
+      background: var(--hero-bg);
       backdrop-filter: blur(26px) saturate(180%);
       -webkit-backdrop-filter: blur(26px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--glass-rim);
       box-shadow:
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
-        0 14px 32px rgba(34, 51, 38, 0.08);
+        inset 0 1.5px 1px var(--glass-rim),
+        0 14px 32px rgba(18, 28, 21, 0.08);
       animation: fadeSlideUp 0.5s var(--spring) 0.05s both;
     }
 
@@ -174,7 +215,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .hero-label-wrap {
@@ -205,16 +246,16 @@
       font-weight: 600;
       padding: 4px 11px;
       border-radius: 999px;
-      background: rgba(45, 66, 50, 0.08);
-      color: var(--primary);
+      background: var(--sage-soft);
+      color: var(--primary-deep);
     }
 
     .eye-btn {
       width: 32px;
       height: 32px;
       border-radius: 999px;
-      border: 1px solid rgba(45, 66, 50, 0.1);
-      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--glass-border);
+      background: var(--chip-bg);
       color: var(--text);
       display: inline-flex;
       align-items: center;
@@ -226,7 +267,7 @@
       font-weight: 800;
       letter-spacing: -0.9px;
       color: var(--primary-deep);
-      margin: 2px 0 16px;
+      margin: 2px 0 14px;
     }
 
     .hero-bottom-row {
@@ -234,8 +275,8 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(45, 66, 50, 0.09);
+      padding-top: 12px;
+      border-top: 1px solid var(--glass-border);
     }
 
     .hero-stats {
@@ -253,15 +294,141 @@
     .hero-stat-val {
       font-size: 14px;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--primary-deep);
     }
 
-    /* Section Header */
+    .hero-chart-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--chip-bg);
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .hero-chart-toggle-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .hero-cashflow-drawer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s var(--spring), opacity 0.26s ease, margin-top 0.32s var(--spring), padding-top 0.32s var(--spring);
+    }
+
+    .hero-cashflow-drawer.open {
+      max-height: 290px;
+      opacity: 1;
+      margin-top: 13px;
+      padding-top: 13px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .cashflow-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .cashflow-legends {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cf-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cf-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .cf-dot.income { background: var(--success); }
+    .cf-dot.expense { background: var(--danger); }
+
+    .cf-val-income { color: var(--success); }
+    .cf-val-expense { color: var(--danger); }
+
+    .cf-range-pills {
+      display: inline-flex;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      border: 1px solid var(--glass-border);
+    }
+
+    .cf-range-btn {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: all 0.22s var(--spring-bounce);
+    }
+
+    .cf-range-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 2px 6px rgba(45, 66, 50, 0.22);
+    }
+
+    .cashflow-chart-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      padding: 8px 6px 4px;
+      background: var(--chip-bg);
+      border: 1px solid var(--glass-border);
+      touch-action: pan-y;
+    }
+
+    .cashflow-svg {
+      width: 100%;
+      height: 124px;
+      display: block;
+      overflow: visible;
+    }
+
+    .cashflow-readout {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+    }
+/* Section Header */
     .section-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 20px 0 12px;
+      margin: 20px 0 11px;
     }
 
     .section-title {
@@ -291,11 +458,11 @@
       box-shadow: 0 6px 16px rgba(45, 66, 50, 0.22);
     }
 
-    /* Wallet Capsules */
+    /* Wallet & Goal Capsules */
     .wallet-list {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .wallet-card {
@@ -366,7 +533,7 @@
       margin-top: 2px;
     }
 
-    /* Expandable Elastic Drawer Inside Wallet Card */
+    /* Expandable Elastic Drawer Inside Wallet & Goal Cards */
     .wallet-details {
       max-height: 0;
       overflow: hidden;
@@ -375,11 +542,11 @@
     }
 
     .wallet-card.expanded .wallet-details {
-      max-height: 180px;
+      max-height: 240px;
       opacity: 1;
       margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px solid rgba(45, 66, 50, 0.09);
+      border-top: 1px solid var(--glass-border);
     }
 
     .detail-pills {
@@ -394,43 +561,215 @@
       font-weight: 600;
       padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(45, 66, 50, 0.08);
+      background: var(--chip-bg);
+      border: 1px solid var(--glass-border);
       color: var(--text);
+    }
+
+    .interest-accrued-note {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--success);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .wallet-actions {
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 7px;
     }
 
     .mini-pill {
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 6px 13px;
       font-size: 12px;
       font-weight: 600;
       border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.8);
+      background: var(--chip-bg);
       color: var(--text);
+    }
+
+    .mini-pill.credit {
+      background: var(--success);
+      color: var(--white);
+      border-color: var(--success);
+      box-shadow: 0 4px 12px rgba(43, 122, 75, 0.25);
     }
 
     .mini-pill.del {
       background: var(--danger-soft);
       color: var(--danger);
-      border-color: rgba(178, 59, 59, 0.18);
+      border-color: rgba(178, 59, 59, 0.22);
     }
 
-    /* Recent Activity Filter Chips */
-    .filter-row {
+    /* Savings Goal Card */
+    .goal-top {
       display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
-    .filter-row::-webkit-scrollbar { display: none; }
+
+    .goal-progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .goal-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3D995C 0%, #2D4232 100%);
+      transition: width 0.45s var(--spring);
+    }
+
+    [data-theme="dark"] .goal-progress-fill {
+      background: linear-gradient(90deg, #4ADE80 0%, #22C55E 100%);
+    }
+
+    /* Search & Recent Activity Filter Chips */
+    .search-pill-wrap {
+      position: relative;
+      margin-bottom: 9px;
+    }
+
+    .search-pill-input {
+      width: 100%;
+      padding: 10px 36px 10px 36px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+      box-shadow: inset 0 1px 0 var(--glass-rim);
+    }
+
+    .search-pill-input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: none;
+      background: var(--sage-soft);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .activity-type-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-rim);
+      margin-bottom: 9px;
+    }
+
+    .type-seg-btn {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 7px 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+      white-space: nowrap;
+      transition: all 0.25s var(--spring-bounce);
+    }
+
+    .type-seg-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(45, 66, 50, 0.22);
+    }
+
+    .tab-view {
+      animation: fadeSlideUp 0.34s var(--spring) both;
+    }
+
+    .activity-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .activity-stat-pill {
+      border-radius: 18px;
+      padding: 9px 11px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-rim);
+      min-width: 0;
+    }
+
+    .activity-stat-pill .stat-k {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .activity-stat-pill .stat-v {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .activity-stat-pill .stat-v.inflow { color: var(--success); }
+    .activity-stat-pill .stat-v.outflow { color: var(--danger); }
+
+    .period-filter-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
 
     .filter-chip {
       border-radius: 999px;
@@ -441,21 +780,50 @@
       background: var(--glass);
       color: var(--muted);
       white-space: nowrap;
+      transition: all 0.22s ease;
     }
+
     .filter-chip.active {
+      background: var(--sage-soft);
+      color: var(--primary-deep);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .filter-chip.wallet-badge {
       background: var(--primary);
       color: var(--white);
       border-color: var(--primary);
+      font-weight: 700;
     }
 
+    /* Transaction Card with 450ms Long-Press Drawer */
     .tx-card {
       border-radius: 22px;
       padding: 13px 16px;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.24s var(--spring), box-shadow 0.24s var(--spring), border-color 0.2s ease;
+      animation: fadeSlideUp 0.38s var(--spring) both;
+    }
+
+    .tx-card.pressing {
+      transform: scale(0.972);
+      border-color: var(--primary);
+    }
+
+    .tx-card.expanded {
+      border-color: var(--primary);
+      box-shadow:
+        inset 0 1px 1px var(--glass-rim),
+        0 12px 28px rgba(18, 28, 21, 0.12);
+    }
+
+    .tx-card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      animation: fadeSlideUp 0.38s var(--spring) both;
     }
 
     .tx-title {
@@ -476,12 +844,60 @@
       white-space: nowrap;
     }
     .tx-amt.expense { color: var(--danger); }
-    .tx-amt.income { color: #2B7A4B; }
-    .tx-amt.transfer { color: var(--primary); }
+    .tx-amt.income { color: var(--success); }
+    .tx-amt.transfer { color: var(--primary-deep); }
+
+    .tx-drawer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.34s var(--spring), opacity 0.22s ease, margin-top 0.28s var(--spring), padding-top 0.28s var(--spring);
+    }
+
+    .tx-card.expanded .tx-drawer {
+      max-height: 130px;
+      opacity: 1;
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .tx-drawer-hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 9px;
+    }
+
+    .tx-drawer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tx-action-btn {
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--glass-border);
+      background: var(--chip-bg);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .tx-action-btn.del {
+      background: var(--danger);
+      color: var(--white);
+      border-color: var(--danger);
+      box-shadow: 0 4px 12px rgba(178, 59, 59, 0.24);
+    }
 
     .empty-state {
       text-align: center;
-      padding: 28px 18px;
+      padding: 24px 18px;
       border-radius: 24px;
       color: var(--muted);
       font-size: 13px;
@@ -511,13 +927,13 @@
       max-width: 390px;
       padding: 7px 10px;
       border-radius: 999px;
-      background: rgba(252, 250, 245, 0.76);
+      background: var(--dock-bg);
       backdrop-filter: blur(28px) saturate(190%);
       -webkit-backdrop-filter: blur(28px) saturate(190%);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--glass-rim);
       box-shadow:
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
-        0 14px 34px rgba(23, 35, 26, 0.16);
+        inset 0 1.5px 1px var(--glass-rim),
+        0 14px 34px rgba(12, 20, 15, 0.22);
     }
 
     .dock-item {
@@ -538,8 +954,8 @@
     }
 
     .dock-item.active {
-      background: rgba(45, 66, 50, 0.11);
-      color: var(--primary);
+      background: var(--sage-soft);
+      color: var(--primary-deep);
     }
 
     .dock-add-btn {
@@ -558,11 +974,15 @@
       flex-shrink: 0;
     }
 
+    [data-theme="dark"] .dock-add-btn {
+      background: linear-gradient(145deg, #437550 0%, #2B4E35 100%);
+    }
+
     /* Bottom Sheet Modals with Backdrop Blur */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(18, 25, 20, 0.34);
+      background: rgba(10, 15, 12, 0.45);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       display: flex;
@@ -580,29 +1000,30 @@
     }
 
     .sheet {
-      background: rgba(247, 244, 237, 0.92);
+      background: var(--sheet-bg);
       backdrop-filter: blur(30px) saturate(180%);
       -webkit-backdrop-filter: blur(30px) saturate(180%);
-      border-top: 1px solid rgba(255, 255, 255, 0.92);
+      border-top: 1px solid var(--glass-rim);
       width: 100%;
       max-width: 520px;
       max-height: 92vh;
       overflow-y: auto;
       border-radius: 32px 32px 0 0;
       padding: 12px 20px calc(28px + env(safe-area-inset-bottom));
-      box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.16);
-      transform: translateY(100%);
+      box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.22);
+      transform: translate3d(0, 100%, 0);
       transition: transform 0.38s var(--spring);
     }
 
     .modal-backdrop.open .sheet {
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
     }
 
     .sheet-handle {
       width: 40px;
       height: 5px;
-      background: rgba(45, 66, 50, 0.22);
+      background: var(--muted);
+      opacity: 0.35;
       border-radius: 999px;
       margin: 0 auto 14px;
     }
@@ -623,7 +1044,7 @@
 
     .close-pill {
       border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--chip-bg);
       border-radius: 999px;
       padding: 6px 14px;
       font-size: 13px;
@@ -637,9 +1058,9 @@
       grid-template-columns: 1fr 1fr;
       padding: 4px;
       border-radius: 999px;
-      background: rgba(45, 66, 50, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      margin-bottom: 16px;
+      background: var(--sage-soft);
+      border: 1px solid var(--glass-border);
+      margin-bottom: 14px;
     }
 
     .seg-btn {
@@ -659,6 +1080,46 @@
       box-shadow: 0 4px 12px rgba(45, 66, 50, 0.22);
     }
 
+    /* Quick Presets Strip */
+    .preset-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .preset-row::-webkit-scrollbar { display: none; }
+
+    .preset-pill {
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--glass-border);
+      background: var(--chip-bg);
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .preset-pill.custom-btn {
+      border-style: dashed;
+      color: var(--primary-deep);
+    }
+
+    .inline-add-box {
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 20px;
+      background: var(--sage-soft);
+      border: 1px solid var(--glass-border);
+      display: none;
+    }
+
+    .inline-add-box.open {
+      display: block;
+    }
+
     /* Pill Form Controls */
     .field {
       margin-bottom: 14px;
@@ -676,13 +1137,32 @@
       text-transform: uppercase;
     }
 
+    .math-input-wrap {
+      position: relative;
+    }
+
+    .math-preview-tag {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--success);
+      background: var(--success-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+      display: none;
+    }
+
     .pill-input {
       width: 100%;
       padding: 13px 18px;
       border-radius: 999px;
       border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.76);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      background: var(--input-bg);
+      box-shadow: inset 0 1px 1px var(--glass-rim);
       color: var(--text);
       font-size: 15px;
       font-weight: 500;
@@ -692,7 +1172,7 @@
 
     .pill-input:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(45, 66, 50, 0.12);
+      box-shadow: 0 0 0 3px rgba(45, 66, 50, 0.14);
     }
 
     /* Category Capsule Grid */
@@ -709,7 +1189,7 @@
       font-weight: 600;
       text-align: center;
       border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.66);
+      background: var(--chip-bg);
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
@@ -717,13 +1197,18 @@
     }
 
     .cat-pill.active {
-      background: rgba(45, 66, 50, 0.14);
+      background: var(--sage-soft);
       border-color: var(--primary);
       color: var(--primary-deep);
       font-weight: 700;
     }
 
-    /* Anchored iOS 27 Liquid Glass Pill Dropdown (Replaces Awkward Center Popup) */
+    .cat-pill.add-cat {
+      border-style: dashed;
+      color: var(--muted);
+    }
+
+    /* Anchored iOS 27 Liquid Glass Pill Dropdown */
     .glass-select-wrap {
       position: relative;
     }
@@ -732,11 +1217,11 @@
       width: 100%;
       padding: 12px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(45, 66, 50, 0.16);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(242, 239, 232, 0.78) 100%);
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
       box-shadow:
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
-        0 4px 12px rgba(31, 48, 35, 0.05);
+        inset 0 1.5px 1px var(--glass-rim),
+        0 4px 12px rgba(15, 24, 18, 0.05);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -778,13 +1263,13 @@
       background: var(--glass-popover);
       backdrop-filter: blur(28px) saturate(190%);
       -webkit-backdrop-filter: blur(28px) saturate(190%);
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--glass-rim);
       box-shadow:
-        inset 0 1.5px 1px rgba(255, 255, 255, 1),
-        0 18px 38px rgba(23, 35, 26, 0.18);
+        inset 0 1.5px 1px var(--glass-rim),
+        0 18px 38px rgba(12, 20, 15, 0.24);
       transform-origin: top center;
       opacity: 0;
-      transform: scale(0.92) translateY(-8px);
+      transform: scale3d(0.92, 0.92, 1) translate3d(0, -8px, 0);
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.32s var(--spring-bounce);
       max-height: 230px;
@@ -793,7 +1278,7 @@
 
     .glass-dropdown-menu.open {
       opacity: 1;
-      transform: scale(1) translateY(0);
+      transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
       pointer-events: auto;
     }
 
@@ -825,8 +1310,8 @@
     }
 
     .dropdown-option.add-new {
-      color: var(--primary);
-      border-top: 1px solid rgba(45, 66, 50, 0.08);
+      color: var(--primary-deep);
+      border-top: 1px solid var(--glass-border);
       border-radius: 16px;
       margin-top: 4px;
       padding-top: 11px;
@@ -843,8 +1328,8 @@
       border-radius: 24px;
       padding: 16px;
       margin: 14px 0 18px;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
     }
 
     .toggle-row {
@@ -877,7 +1362,7 @@
     .slider {
       position: absolute;
       inset: 0;
-      background: rgba(45, 66, 50, 0.18);
+      background: rgba(120, 140, 125, 0.28);
       border-radius: 999px;
       transition: 0.28s var(--spring);
       cursor: pointer;
@@ -891,7 +1376,7 @@
       top: 3px;
       background: var(--white);
       border-radius: 50%;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
       transition: 0.32s var(--spring-bounce);
     }
     .switch input:checked + .slider {
@@ -907,7 +1392,7 @@
       font-size: 12px;
       font-weight: 600;
       text-align: center;
-      background: rgba(45, 66, 50, 0.08);
+      background: var(--sage-soft);
       color: var(--primary-deep);
       margin-top: 12px;
     }
@@ -926,13 +1411,17 @@
         0 10px 22px rgba(31, 48, 35, 0.24);
     }
 
+    [data-theme="dark"] .btn-submit {
+      background: linear-gradient(145deg, #437550 0%, #2B4E35 100%);
+    }
+
     /* Settings Glass Cards */
     .settings-card {
       border-radius: 24px;
       padding: 16px;
       margin-bottom: 12px;
-      background: rgba(255, 255, 255, 0.64);
-      border: 1px solid rgba(255, 255, 255, 0.88);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
     }
 
     .status-row {
@@ -948,8 +1437,8 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      background: rgba(61, 153, 92, 0.14);
-      color: #266E3E;
+      background: var(--success-soft);
+      color: var(--success);
     }
 
     .backup-btns {
@@ -961,82 +1450,45 @@
 
     .backup-btns button {
       flex: 1;
-      min-width: 105px;
+      min-width: 96px;
       border-radius: 999px;
-      padding: 11px 14px;
+      padding: 11px 12px;
       font-weight: 700;
       font-size: 13px;
     }
 
-    /* =========================================================
-       FINORA 120Hz / 8.33ms FRAME-BUDGET GPU COMPOSITING
-       ========================================================= */
-    button, input {
-      touch-action: manipulation;
-    }
-
-    .floating-dock-wrap {
-      will-change: transform;
-    }
-
-    .floating-dock,
-    .glass-dropdown-menu,
-    .sheet {
+    /* 120Hz GPU Compositing */
+    button, input { touch-action: manipulation; }
+    .floating-dock-wrap { will-change: transform; }
+    .floating-dock, .glass-dropdown-menu, .sheet {
       transform: translateZ(0);
       -webkit-transform: translateZ(0);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       will-change: transform, opacity;
     }
-
-    .modal-backdrop {
-      will-change: opacity;
-      backface-visibility: hidden;
-    }
-
-    .sheet {
-      transform: translate3d(0, 100%, 0);
-    }
-
-    .modal-backdrop.open .sheet {
-      transform: translate3d(0, 0, 0);
-    }
-
-    .glass-dropdown-menu {
-      transform: scale3d(0.92, 0.92, 1) translate3d(0, -8px, 0);
-    }
-
-    .glass-dropdown-menu.open {
-      transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
-    }
-
-    .hero-card,
-    .wallet-card,
-    .tx-card {
+    .modal-backdrop { will-change: opacity; backface-visibility: hidden; }
+    .hero-card, .wallet-card, .tx-card {
       contain: layout style paint;
       transform: translateZ(0);
       -webkit-transform: translateZ(0);
       backface-visibility: hidden;
     }
-
-    .dock-item,
-    .seg-btn {
-      transition-property: transform, background-color, color, opacity;
-    }
+    .dock-item, .seg-btn { transition-property: transform, background-color, color, opacity; }
 
     .json-textarea {
       width: 100%;
       padding: 12px 14px;
       border-radius: 18px;
       border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.78);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      background: var(--input-bg);
+      box-shadow: inset 0 1px 1px var(--glass-rim);
       color: var(--text);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 12px;
       line-height: 1.4;
       resize: vertical;
-      min-height: 92px;
+      min-height: 88px;
       outline: none;
       margin-top: 12px;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -1044,27 +1496,32 @@
 
     .json-textarea:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(45, 66, 50, 0.12);
+      box-shadow: 0 0 0 3px rgba(45, 66, 50, 0.14);
     }
   </style>
 </head>
-<body onclick="closeAllDropdowns(event)">
+<body onclick="handleBodyClick(event)">
 
   <!-- Header -->
   <header class="header">
-    <div>
-      <h1 class="greeting" id="greetingText">Good afternoon, Ethan</h1>
+    <div style="min-width:0;">
+      <h1 class="greeting" id="greetingText">Good evening, Ethan</h1>
       <p class="date-sub" id="dateText"></p>
     </div>
     <div class="header-actions">
+      <button class="glass-icon-btn liquid-glass spring-tap" title="Toggle OLED Dark Mode" onclick="toggleTheme()" id="themeToggleBtn">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
       <button class="glass-icon-btn liquid-glass spring-tap" title="Add Wallet" onclick="openWalletModal()">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <rect x="2" y="5" width="20" height="14" rx="4"></rect>
           <path d="M16 12h.01"></path>
         </svg>
       </button>
-      <button class="glass-icon-btn liquid-glass spring-tap" title="Settings & Backup" onclick="openModal('settingsModal')">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <button class="glass-icon-btn liquid-glass spring-tap" title="Settings & Backup" onclick="navSettings()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
@@ -1072,6 +1529,8 @@
     </div>
   </header>
 
+  <!-- HOME TAB VIEW -->
+  <main id="homeView" class="tab-view">
   <!-- Liquid Glass Hero Card -->
   <section class="hero-card">
     <div class="hero-top">
@@ -1103,10 +1562,46 @@
           <div class="hero-stat-val" id="totalYearlyInterest">+₱0.00 / yr</div>
         </div>
       </div>
-      <!-- Subtle Compounding Sparkline -->
-      <svg width="64" height="28" viewBox="0 0 64 28" fill="none">
-        <path d="M2 24 C14 22, 20 14, 30 16 C40 18, 48 6, 62 4" stroke="#3D995C" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
+      <!-- Live Dual-Line Sparkline Toggle -->
+      <button type="button" class="hero-chart-toggle spring-tap" onclick="toggleHeroChart()" title="Toggle Income &amp; Expenses Graph">
+        <svg id="heroMiniSparkline" width="54" height="22" viewBox="0 0 54 22" fill="none"></svg>
+        <span class="hero-chart-toggle-label" id="heroChartToggleText">Graph ▴</span>
+      </button>
+    </div>
+
+    <!-- Interactive Income vs. Expenses Line Graph Drawer -->
+    <div class="hero-cashflow-drawer open" id="heroCashflowDrawer">
+      <div class="cashflow-header">
+        <div class="cashflow-legends">
+          <span class="cf-legend-item">
+            <span class="cf-dot income"></span>
+            <span>Income</span>
+            <span class="cf-val-income" id="cfTotalIncome">+₱0.00</span>
+          </span>
+          <span class="cf-legend-item">
+            <span class="cf-dot expense"></span>
+            <span>Expenses</span>
+            <span class="cf-val-expense" id="cfTotalExpense">-₱0.00</span>
+          </span>
+        </div>
+        <div class="cf-range-pills" role="tablist" aria-label="Cashflow Range">
+          <button type="button" class="cf-range-btn active spring-tap" id="cfRange7D" onclick="setCashflowRange('7D')">7D</button>
+          <button type="button" class="cf-range-btn spring-tap" id="cfRange30D" onclick="setCashflowRange('30D')">30D</button>
+          <button type="button" class="cf-range-btn spring-tap" id="cfRange6M" onclick="setCashflowRange('6M')">6M</button>
+        </div>
+      </div>
+
+      <div class="cashflow-chart-wrap" id="cashflowChartWrap"
+           onpointerdown="scrubCashflowChart(event)"
+           onpointermove="scrubCashflowChart(event)"
+           onpointerleave="resetCashflowReadout()">
+        <svg class="cashflow-svg" id="cashflowSvg" viewBox="0 0 320 124" preserveAspectRatio="none"></svg>
+      </div>
+
+      <div class="cashflow-readout" id="cashflowReadout">
+        <span id="cfReadoutLeft">Net Cashflow: +₱0.00</span>
+        <span id="cfReadoutRight" style="color:var(--muted); font-size:10px;">Tap graph to inspect</span>
+      </div>
     </div>
   </section>
 
@@ -1118,19 +1613,137 @@
 
   <div class="wallet-list" id="walletList"></div>
 
-  <!-- Recent Activity Section -->
-  <div class="section-row" style="margin-top: 24px;">
-    <h2 class="section-title">Recent Activity</h2>
+  <!-- Savings Goals Section -->
+  <div class="section-row" style="margin-top: 22px;">
+    <h2 class="section-title">Savings Goals</h2>
+    <button class="btn-pill primary spring-tap" onclick="openGoalModal()">+ Goal</button>
   </div>
 
-  <div class="filter-row" id="activityFilters">
-    <button class="filter-chip active spring-tap" onclick="setActivityFilter('all', this)">All</button>
-    <button class="filter-chip spring-tap" onclick="setActivityFilter('expense', this)">Expenses</button>
-    <button class="filter-chip spring-tap" onclick="setActivityFilter('income', this)">Income</button>
-    <button class="filter-chip spring-tap" onclick="setActivityFilter('transfer', this)">Transfers</button>
-  </div>
+  <div class="wallet-list" id="goalList"></div>
 
-  <div class="wallet-list" id="activityList"></div>
+  </main>
+
+  <!-- ACTIVITY TAB VIEW -->
+  <section id="activityView" class="tab-view" style="display:none;">
+    <div class="section-row" style="margin-top: 4px;">
+      <h2 class="section-title">Recent Activity</h2>
+      <span style="font-size:11px; color:var(--muted); font-weight:600;">Hold card to edit/delete</span>
+    </div>
+
+    <div class="activity-summary-strip" id="activitySummaryStrip">
+      <div class="activity-stat-pill">
+        <div class="stat-k">Income</div>
+        <div class="stat-v inflow" id="actSummaryInflow">+₱0.00</div>
+      </div>
+      <div class="activity-stat-pill">
+        <div class="stat-k">Expenses</div>
+        <div class="stat-v outflow" id="actSummaryOutflow">-₱0.00</div>
+      </div>
+      <div class="activity-stat-pill">
+        <div class="stat-k">Entries</div>
+        <div class="stat-v" id="actSummaryCount">0</div>
+      </div>
+    </div>
+
+    <div class="search-pill-wrap">
+      <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="activitySearchInput" class="search-pill-input" placeholder="Search notes, category, or wallet..." oninput="onSearchActivity(this.value)" />
+      <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearActivitySearch()">×</button>
+    </div>
+
+    <div class="activity-type-bar" id="activityTypeFilters" role="tablist" aria-label="Transaction Type Filter">
+      <button type="button" class="type-seg-btn active spring-tap" onclick="setActivityFilter('all', this)">All</button>
+      <button type="button" class="type-seg-btn spring-tap" onclick="setActivityFilter('expense', this)">Expenses</button>
+      <button type="button" class="type-seg-btn spring-tap" onclick="setActivityFilter('income', this)">Income</button>
+      <button type="button" class="type-seg-btn spring-tap" onclick="setActivityFilter('transfer', this)">Transfers</button>
+    </div>
+
+    <div class="period-filter-row" id="activityPeriodFilters" aria-label="Time Period Filter">
+      <button type="button" class="filter-chip active spring-tap" id="dateFilterAll" onclick="setDateFilter('all', this)">All Time</button>
+      <button type="button" class="filter-chip spring-tap" id="dateFilterMonth" onclick="setDateFilter('month', this)">This Month</button>
+      <button type="button" class="filter-chip spring-tap" id="dateFilterLastMonth" onclick="setDateFilter('lastMonth', this)">Last Month</button>
+    </div>
+
+    <div class="wallet-list" id="activityList"></div>
+  </section>
+
+  <!-- SETTINGS TAB VIEW -->
+  <section id="settingsView" class="tab-view" style="display:none;">
+    <div class="section-row" style="margin-top: 4px;">
+      <h2 class="section-title">Settings</h2>
+      <span style="font-size:11px; color:var(--muted); font-weight:600;">Preferences &amp; Backup</span>
+    </div>
+
+    <div class="settings-card">
+      <div class="field" style="margin-bottom:0;">
+        <label for="userNameInput">Display Name</label>
+        <input type="text" id="userNameInput" class="pill-input" placeholder="Ethan" onchange="saveUserName()" />
+      </div>
+    </div>
+
+    <div class="settings-card">
+      <div class="toggle-row">
+        <div>
+          <p class="toggle-title">OLED Dark Mode</p>
+          <p class="toggle-sub">True pitch-black theme for 120Hz AMOLED screens</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="darkModeSwitch" onchange="toggleTheme(this.checked)" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="settings-card">
+      <div style="font-weight:700; font-size:15px; margin-bottom:6px;">App &amp; Safety Status</div>
+      <div class="status-row">
+        <span style="color:var(--muted);">Version &amp; Offline Cache</span>
+        <span class="status-badge">v1.2.0 • Cached (v10)</span>
+      </div>
+      <div class="status-row">
+        <span style="color:var(--muted);">Auto-Undo Snapshots</span>
+        <span class="status-badge" id="snapshotCountBadge">0 saved</span>
+      </div>
+      <div class="backup-btns" style="margin-top:10px;">
+        <button type="button" class="spring-tap" id="undoSnapshotBtn" onclick="undoLastChange()" style="background:var(--sage-soft); color:var(--primary-deep); border:1px solid var(--glass-border);">
+          Undo Last Change
+        </button>
+        <button type="button" class="spring-tap" onclick="exportTransactionsCSV()" style="background:var(--chip-bg); color:var(--text); border:1px solid var(--glass-border);">
+          Export CSV
+        </button>
+      </div>
+    </div>
+
+    <div class="settings-card">
+      <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Data Backup &amp; Restore</div>
+      <div style="font-size:13px; color:var(--muted);">
+        Copy your backup JSON text or export a file, then paste JSON text below anytime to restore. Compatible with all v2 backups.
+      </div>
+      <div class="backup-btns">
+        <button type="button" class="spring-tap" onclick="copyFinoraBackup()" style="background:var(--primary); color:#FFFFFF; border:none;">
+          Copy JSON
+        </button>
+        <button type="button" class="spring-tap" onclick="exportFinoraBackup()" style="background:var(--chip-bg); color:var(--text); border:1px solid var(--glass-border);">
+          Export File
+        </button>
+      </div>
+
+      <textarea id="finoraPasteJson" class="json-textarea" placeholder='Paste your copied Finora JSON text here to restore...'></textarea>
+
+      <div class="backup-btns" style="margin-top:8px;">
+        <button type="button" class="spring-tap" onclick="importPastedJson()" style="background:var(--primary); color:#FFFFFF; border:none;">
+          Restore Pasted JSON
+        </button>
+        <button type="button" class="spring-tap" onclick="document.getElementById('finoraImportFile').click()" style="background:var(--chip-bg); color:var(--primary-deep); border:1px solid var(--primary);">
+          Import File
+        </button>
+      </div>
+      <input type="file" id="finoraImportFile" accept=".json,.txt,application/json,text/plain" style="display:none;" onchange="importFinoraBackup(event)" />
+    </div>
+  </section>
 
   <!-- Instagram-Style Detached Floating Pill Navigation Dock -->
   <nav class="floating-dock-wrap" aria-label="Main Navigation">
@@ -1157,14 +1770,14 @@
         </svg>
       </button>
 
-      <button class="dock-item spring-tap" id="dockActivity" onclick="scrollToActivity()">
+      <button class="dock-item spring-tap" id="dockActivity" onclick="navActivity()">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
           <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
         </svg>
         <span>Activity</span>
       </button>
 
-      <button class="dock-item spring-tap" id="dockSettings" onclick="openModal('settingsModal')">
+      <button class="dock-item spring-tap" id="dockSettings" onclick="navSettings()">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -1174,13 +1787,31 @@
     </div>
   </nav>
 
-  <!-- ADD TRANSACTION MODAL (With Redesigned Anchored Liquid Glass Pill Selector!) -->
+  <!-- ADD / EDIT TRANSACTION MODAL -->
   <div class="modal-backdrop" id="transactionModal" onclick="backdropClose(event, 'transactionModal')">
     <div class="sheet" onclick="closeAllDropdowns(event)">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <h3 class="sheet-title">Add Transaction</h3>
+        <h3 class="sheet-title" id="txModalTitle">Add Transaction</h3>
         <button class="close-pill spring-tap" onclick="closeModal('transactionModal')">Close</button>
+      </div>
+
+      <input type="hidden" id="editingTxId" />
+
+      <!-- Quick Presets -->
+      <div class="field" id="quickPresetsField">
+        <label>Quick Presets</label>
+        <div class="preset-row" id="presetRow"></div>
+        <div class="inline-add-box" id="newPresetBox">
+          <div class="grid-2" style="margin-bottom:8px;">
+            <input type="text" id="newPresetLabel" class="pill-input" style="padding:9px 13px; font-size:13px;" placeholder="Label (e.g. Coffee)" />
+            <input type="text" inputmode="decimal" id="newPresetAmount" class="pill-input" style="padding:9px 13px; font-size:13px;" placeholder="Amount (₱)" />
+          </div>
+          <div style="display:flex; gap:7px; justify-content:flex-end;">
+            <button type="button" class="mini-pill spring-tap" onclick="toggleNewPresetBox(false)">Cancel</button>
+            <button type="button" class="mini-pill credit spring-tap" onclick="saveNewPreset()">Save Preset</button>
+          </div>
+        </div>
       </div>
 
       <!-- Expense / Income Segmented Pill -->
@@ -1190,13 +1821,22 @@
       </div>
 
       <div class="field">
-        <label for="txAmount">Amount (₱)</label>
-        <input type="number" step="0.01" id="txAmount" class="pill-input" placeholder="0.00" />
+        <label for="txAmount">Amount (₱) — Supports Math (e.g. 150+45)</label>
+        <div class="math-input-wrap">
+          <input type="text" inputmode="decimal" id="txAmount" class="pill-input" placeholder="0.00" oninput="previewMathField('txAmount', 'txAmountMathTag')" onblur="commitMathField('txAmount', 'txAmountMathTag')" />
+          <span class="math-preview-tag" id="txAmountMathTag"></span>
+        </div>
       </div>
 
       <div class="field">
         <label>Category</label>
         <div class="category-grid" id="categoryGrid"></div>
+        <div class="inline-add-box" id="newCategoryBox">
+          <div style="display:flex; gap:7px;">
+            <input type="text" id="newCategoryInput" class="pill-input" style="padding:9px 14px; font-size:13px;" placeholder="New category name..." />
+            <button type="button" class="mini-pill credit spring-tap" onclick="saveNewCategory()">Add</button>
+          </div>
+        </div>
       </div>
 
       <div class="grid-2">
@@ -1227,7 +1867,7 @@
         <input type="text" id="txNote" class="pill-input" placeholder="Add a short note..." />
       </div>
 
-      <button class="btn-submit spring-tap" onclick="saveTransaction()">Save Transaction</button>
+      <button class="btn-submit spring-tap" id="txSubmitBtn" onclick="saveTransaction()">Save Transaction</button>
     </div>
   </div>
 
@@ -1242,7 +1882,6 @@
 
       <input type="hidden" id="editWalletId" />
 
-      <!-- Liquid Glass Provider Pill Selector -->
       <div class="field">
         <label>Provider</label>
         <div class="glass-select-wrap" onclick="event.stopPropagation()">
@@ -1320,6 +1959,80 @@
     </div>
   </div>
 
+  <!-- ADD / EDIT SAVINGS GOAL MODAL -->
+  <div class="modal-backdrop" id="goalModal" onclick="backdropClose(event, 'goalModal')">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="goalModalTitle">Add Savings Goal</h3>
+        <button class="close-pill spring-tap" onclick="closeModal('goalModal')">Close</button>
+      </div>
+
+      <input type="hidden" id="editGoalId" />
+
+      <div class="field">
+        <label for="goalName">Goal Name</label>
+        <input type="text" id="goalName" class="pill-input" placeholder="e.g. S24 Ultra Goal" />
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="goalTarget">Target Amount (₱)</label>
+          <input type="text" inputmode="decimal" id="goalTarget" class="pill-input" placeholder="25000" onblur="commitMathField('goalTarget')" />
+        </div>
+        <div class="field">
+          <label for="goalSaved">Already Saved (₱)</label>
+          <input type="text" inputmode="decimal" id="goalSaved" class="pill-input" placeholder="0.00" onblur="commitMathField('goalSaved')" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="goalDeadline">Target Date (Optional)</label>
+        <input type="date" id="goalDeadline" class="pill-input" />
+      </div>
+
+      <button class="btn-submit spring-tap" onclick="saveGoal()">Save Goal</button>
+    </div>
+  </div>
+
+  <!-- GOAL DEPOSIT MODAL -->
+  <div class="modal-backdrop" id="goalDepositModal" onclick="backdropClose(event, 'goalDepositModal')">
+    <div class="sheet" onclick="closeAllDropdowns(event)">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="goalDepositTitle">Deposit to Goal</h3>
+        <button class="close-pill spring-tap" onclick="closeModal('goalDepositModal')">Close</button>
+      </div>
+
+      <input type="hidden" id="depositGoalId" />
+
+      <div class="field">
+        <label>Deduct From Wallet</label>
+        <div class="glass-select-wrap" onclick="event.stopPropagation()">
+          <button type="button" class="glass-select-trigger spring-tap" onclick="toggleGlassDropdown('depositWalletMenu')">
+            <span class="trigger-left">
+              <span class="trigger-dot" id="depositWalletDot" style="background:#2D4232;"></span>
+              <span class="trigger-text" id="depositWalletLabel">Select Wallet</span>
+            </span>
+            <span style="font-size:11px; opacity:0.7;">▾</span>
+          </button>
+          <div class="glass-dropdown-menu" id="depositWalletMenu"></div>
+        </div>
+        <input type="hidden" id="depositWalletId" />
+      </div>
+
+      <div class="field">
+        <label for="goalDepositAmount">Deposit Amount (₱)</label>
+        <div class="math-input-wrap">
+          <input type="text" inputmode="decimal" id="goalDepositAmount" class="pill-input" placeholder="0.00" oninput="previewMathField('goalDepositAmount', 'goalDepositMathTag')" onblur="commitMathField('goalDepositAmount', 'goalDepositMathTag')" />
+          <span class="math-preview-tag" id="goalDepositMathTag"></span>
+        </div>
+      </div>
+
+      <button class="btn-submit spring-tap" onclick="confirmGoalDeposit()">Confirm Deposit</button>
+    </div>
+  </div>
+
   <!-- TRANSFER MODAL -->
   <div class="modal-backdrop" id="transferModal" onclick="backdropClose(event, 'transferModal')">
     <div class="sheet" onclick="closeAllDropdowns(event)">
@@ -1359,67 +2072,24 @@
         <input type="hidden" id="toWalletId" />
       </div>
 
-      <div class="field">
-        <label for="transferAmount">Amount (₱)</label>
-        <input type="number" step="0.01" id="transferAmount" class="pill-input" placeholder="0.00" />
+      <div class="grid-2">
+        <div class="field">
+          <label for="transferAmount">Amount (₱)</label>
+          <input type="text" inputmode="decimal" id="transferAmount" class="pill-input" placeholder="0.00" onblur="commitMathField('transferAmount')" />
+        </div>
+        <div class="field">
+          <label for="transferFee">Fee (₱ Optional)</label>
+          <input type="number" step="0.01" id="transferFee" class="pill-input" placeholder="0.00" />
+        </div>
+      </div>
+
+      <div style="display:flex; gap:7px; margin:-4px 0 14px;">
+        <button type="button" class="mini-pill spring-tap" onclick="document.getElementById('transferFee').value='0'">Free ₱0</button>
+        <button type="button" class="mini-pill spring-tap" onclick="document.getElementById('transferFee').value='10'">₱10 Fee</button>
+        <button type="button" class="mini-pill spring-tap" onclick="document.getElementById('transferFee').value='15'">InstaPay ₱15</button>
       </div>
 
       <button class="btn-submit spring-tap" onclick="executeTransfer()">Confirm Transfer</button>
-    </div>
-  </div>
-
-  <!-- SETTINGS & JSON BACKUP MODAL -->
-  <div class="modal-backdrop" id="settingsModal" onclick="backdropClose(event, 'settingsModal')">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <h3 class="sheet-title">Settings</h3>
-        <button class="close-pill spring-tap" onclick="closeModal('settingsModal')">Close</button>
-      </div>
-
-      <div class="field">
-        <label for="userNameInput">Display Name</label>
-        <input type="text" id="userNameInput" class="pill-input" placeholder="Ethan" onchange="saveUserName()" />
-      </div>
-
-      <div class="settings-card">
-        <div style="font-weight:700; font-size:15px; margin-bottom:6px;">App &amp; Offline Status</div>
-        <div class="status-row">
-          <span style="color:var(--muted);">Home Screen App Icon</span>
-          <span class="status-badge">Active (icon.png)</span>
-        </div>
-        <div class="status-row">
-          <span style="color:var(--muted);">Offline Service Worker</span>
-          <span class="status-badge" id="swStatusBadge">Cached (v4)</span>
-        </div>
-      </div>
-
-      <div class="settings-card">
-        <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Data Backup &amp; Restore</div>
-        <div style="font-size:13px; color:var(--muted);">
-          Copy your backup JSON text or export a file, then paste JSON text below anytime to restore.
-        </div>
-        <div class="backup-btns">
-          <button type="button" class="spring-tap" onclick="copyFinoraBackup()" style="background:#2D4232; color:#FFFFFF; border:none;">
-            Copy JSON
-          </button>
-          <button type="button" class="spring-tap" onclick="exportFinoraBackup()" style="background:rgba(255,255,255,0.75); color:#1B231D; border:1px solid rgba(45,66,50,0.16);">
-            Export File
-          </button>
-        </div>
-
-        <textarea id="finoraPasteJson" class="json-textarea" placeholder='Paste your copied Finora JSON text here to restore...'></textarea>
-
-        <div class="backup-btns" style="margin-top:8px;">
-          <button type="button" class="spring-tap" onclick="importPastedJson()" style="background:#2D4232; color:#FFFFFF; border:none;">
-            Restore Pasted JSON
-          </button>
-          <button type="button" class="spring-tap" onclick="document.getElementById('finoraImportFile').click()" style="background:#FFFFFF; color:#2D4232; border:1px solid #2D4232;">
-            Import File
-          </button>
-        </div>
-        <input type="file" id="finoraImportFile" accept=".json,.txt,application/json,text/plain" style="display:none;" onchange="importFinoraBackup(event)" />
-      </div>
     </div>
   </div>
 
@@ -1428,6 +2098,11 @@
     const TX_KEY = 'finora_transactions_v1';
     const LOG_KEY = 'finora_activity_v1';
     const NAME_KEY = 'finora_username_v1';
+    const GOALS_KEY = 'finora_goals_v1';
+    const PRESETS_KEY = 'finora_presets_v1';
+    const CATS_KEY = 'finora_categories_v1';
+    const THEME_KEY = 'finora_theme_v1';
+    const SNAPSHOTS_KEY = 'finora_snapshots_v1';
 
     const PRESETS = {
       'MariBank': { rate: 3.75, tax: 20, cap: 1000000, schedule: 'Daily', enabled: true, color: '#E86A24', short: 'M' },
@@ -1440,14 +2115,139 @@
       'Traditional Bank': { rate: 0.25, tax: 20, cap: 0, schedule: 'Quarterly', enabled: true, color: '#5A626A', short: 'TB' }
     };
 
-    const CATEGORIES = ['Food', 'Transportation', 'School', 'Shopping', 'Entertainment', 'Bills', 'Health', 'Others'];
+    const DEFAULT_CATEGORIES = ['Food', 'Transportation', 'School', 'Shopping', 'Entertainment', 'Bills', 'Health', 'Others'];
+    const DEFAULT_TX_PRESETS = [
+      { id: 'p_lunch', label: 'Lunch', type: 'expense', amount: 120, category: 'Food' },
+      { id: 'p_commute', label: 'Commute', type: 'expense', amount: 30, category: 'Transportation' },
+      { id: 'p_allowance', label: 'Allowance', type: 'income', amount: 100, category: 'Others' }
+    ];
     const SCHEDULES = ['Daily', 'Monthly', 'Quarterly', 'Yearly'];
 
     let hideBalance = false;
+    let activeTab = 'home';
+    let cashflowRange = '7D';
+    let cashflowSeriesCache = [];
+    let heroChartOpen = localStorage.getItem('finora_chart_open_v1') !== '0';
     let currentTxType = 'expense';
     let selectedCategory = 'Food';
     let activityFilter = 'all';
+    let dateFilter = 'all';
+    let walletFilterId = '';
+    let searchQuery = '';
+    let expandedTxId = '';
+    let longPressTimer = null;
+    let pressStartX = 0;
+    let pressStartY = 0;
+    let suppressNextClick = false;
 
+    /* Safe Inline Math Evaluator (e.g. "150+45", "500-120", "25*4") */
+    function evalMathExpr(raw) {
+      const cleaned = String(raw || '').replace(/,/g, '').replace(/₱/g, '').trim();
+      if (!cleaned) return 0;
+      if (/^[0-9.]+$/.test(cleaned)) return parseFloat(cleaned) || 0;
+      if (!/^[0-9+\-*/().\s]+$/.test(cleaned)) return parseFloat(cleaned) || 0;
+      try {
+        const val = Function('"use strict"; return (' + cleaned + ')')();
+        if (typeof val === 'number' && isFinite(val)) {
+          return Math.round(val * 100) / 100;
+        }
+      } catch {}
+      return parseFloat(cleaned) || 0;
+    }
+
+    function previewMathField(inputId, tagId) {
+      const inp = document.getElementById(inputId);
+      const tag = document.getElementById(tagId);
+      if (!inp || !tag) return;
+      const val = inp.value.trim();
+      if (/[+\-*/]/.test(val.slice(1))) {
+        const res = evalMathExpr(val);
+        tag.textContent = '= ' + formatPHPAlways(res);
+        tag.style.display = 'inline-block';
+      } else {
+        tag.style.display = 'none';
+      }
+    }
+
+    function commitMathField(inputId, tagId) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (val && /[+\-*/]/.test(val.slice(1))) {
+        const res = evalMathExpr(val);
+        inp.value = res > 0 ? res : '';
+      }
+      if (tagId) {
+        const tag = document.getElementById(tagId);
+        if (tag) tag.style.display = 'none';
+      }
+    }
+
+    /* Theme (Light Glass vs OLED Dark Mode) */
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      const meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', isDark ? '#080B09' : '#F5F2EB');
+      const sw = document.getElementById('darkModeSwitch');
+      if (sw) sw.checked = isDark;
+      const icon = document.getElementById('themeIcon');
+      if (icon) {
+        icon.innerHTML = isDark
+          ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      }
+    }
+
+    function toggleTheme(forceDark) {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark';
+      const next = typeof forceDark === 'boolean' ? forceDark : !current;
+      applyTheme(next ? 'dark' : 'light');
+    }
+
+    /* Auto-Undo Snapshots (Last 5 Changes) */
+    function getSnapshots() {
+      try {
+        const list = JSON.parse(localStorage.getItem(SNAPSHOTS_KEY));
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function pushSnapshot(reason) {
+      try {
+        const snaps = getSnapshots();
+        snaps.unshift({
+          at: new Date().toISOString(),
+          reason: reason || 'Change',
+          wallets: localStorage.getItem(STORAGE_KEY) || '[]',
+          transactions: localStorage.getItem(TX_KEY) || '[]',
+          goals: localStorage.getItem(GOALS_KEY) || '[]'
+        });
+        localStorage.setItem(SNAPSHOTS_KEY, JSON.stringify(snaps.slice(0, 5)));
+      } catch {}
+    }
+
+    function undoLastChange() {
+      const snaps = getSnapshots();
+      if (snaps.length === 0) {
+        alert('No previous state available to undo.');
+        return;
+      }
+      const latest = snaps[0];
+      if (!confirm(`Undo "${latest.reason}" and restore your previous balances and records?`)) return;
+      localStorage.setItem(STORAGE_KEY, latest.wallets);
+      localStorage.setItem(TX_KEY, latest.transactions);
+      localStorage.setItem(GOALS_KEY, latest.goals);
+      localStorage.setItem(SNAPSHOTS_KEY, JSON.stringify(snaps.slice(1)));
+      expandedTxId = '';
+      renderApp();
+      alert('Previous state restored!');
+    }
+
+    /* Data Accessors */
     function getWallets() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
@@ -1458,6 +2258,41 @@
 
     function setWallets(wallets) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(wallets));
+    }
+
+    function getGoals() {
+      try {
+        const list = JSON.parse(localStorage.getItem(GOALS_KEY));
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function setGoals(goals) {
+      localStorage.setItem(GOALS_KEY, JSON.stringify(goals));
+    }
+
+    function getCategories() {
+      try {
+        const custom = JSON.parse(localStorage.getItem(CATS_KEY));
+        if (Array.isArray(custom) && custom.length > 0) {
+          return Array.from(new Set([...DEFAULT_CATEGORIES, ...custom]));
+        }
+      } catch {}
+      return [...DEFAULT_CATEGORIES];
+    }
+
+    function getTxPresets() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(PRESETS_KEY));
+        if (Array.isArray(saved)) return saved;
+      } catch {}
+      return [...DEFAULT_TX_PRESETS];
+    }
+
+    function setTxPresets(list) {
+      localStorage.setItem(PRESETS_KEY, JSON.stringify(list));
     }
 
     function getTransactions() {
@@ -1481,7 +2316,7 @@
                 date: l.time || ''
               }))
               .filter((item) => !existingIds.has(item.id));
-            const merged = [...txs, ...converted].slice(0, 80);
+            const merged = [...txs, ...converted];
             localStorage.setItem(TX_KEY, JSON.stringify(merged));
             localStorage.setItem('finora_v1_logs_migrated', '1');
             return merged;
@@ -1494,10 +2329,14 @@
       }
     }
 
+    function setTransactions(list) {
+      localStorage.setItem(TX_KEY, JSON.stringify(list));
+    }
+
     function addTransactionRecord(tx) {
       const list = getTransactions();
       list.unshift(tx);
-      localStorage.setItem(TX_KEY, JSON.stringify(list.slice(0, 80)));
+      setTransactions(list);
     }
 
     function formatPHP(amount) {
@@ -1515,6 +2354,14 @@
       });
     }
 
+    function todayISO() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
     function calculateNetInterest(wallet) {
       if (!wallet.interestEnabled || !wallet.annualRate || wallet.balance <= 0) {
         return { daily: 0, yearly: 0 };
@@ -1526,6 +2373,21 @@
       const netYearly = grossYearly * netMultiplier;
       const netDaily = netYearly / 365;
       return { daily: netDaily, yearly: netYearly };
+    }
+
+    function getCreditableInterest(wallet) {
+      const interest = calculateNetInterest(wallet);
+      if (interest.daily <= 0) return { amount: 0, days: 0 };
+      const today = new Date(todayISO() + 'T00:00:00');
+      if (wallet.lastInterestDate) {
+        const last = new Date(wallet.lastInterestDate + 'T00:00:00');
+        const diffDays = Math.floor((today - last) / (1000 * 60 * 60 * 24));
+        if (diffDays >= 1) {
+          const cappedDays = Math.min(diffDays, 365);
+          return { amount: Number((interest.daily * cappedDays).toFixed(2)), days: cappedDays };
+        }
+      }
+      return { amount: Number(interest.daily.toFixed(2)), days: 1 };
     }
 
     function toggleHideBalance() {
@@ -1554,6 +2416,7 @@
       updateHeader();
     }
 
+    /* Main App Renderer */
     function renderApp() {
       updateHeader();
       const wallets = getWallets();
@@ -1575,15 +2438,25 @@
       document.getElementById('totalDailyInterest').textContent = `+${formatPHP(totalDaily)} / day`;
       document.getElementById('totalYearlyInterest').textContent = `+${formatPHP(totalYearly)} / yr`;
 
+// Virtual Wallets
       if (wallets.length === 0) {
         listEl.innerHTML = `<div class="empty-state liquid-glass">No virtual wallets yet. Tap <strong>+ Wallet</strong> to add MariBank, Maya, Cash on Hand, or savings accounts.</div>`;
       } else {
         listEl.innerHTML = wallets.map((w, idx) => {
           const preset = PRESETS[w.provider] || { color: '#2D4232', short: w.provider.slice(0, 2).toUpperCase() };
           const interest = calculateNetInterest(w);
+          const creditable = getCreditableInterest(w);
           const subText = w.interestEnabled
             ? `${w.annualRate}% p.a. • +${formatPHP(interest.daily)}/day`
             : `${w.provider} • No interest`;
+
+          const interestSection = (w.interestEnabled && interest.daily > 0)
+            ? `<div class="interest-accrued-note">⚡ ${formatPHPAlways(creditable.amount)} net interest (${creditable.days}d) ready to credit</div>`
+            : '';
+
+          const creditBtn = (w.interestEnabled && interest.daily > 0)
+            ? `<button class="mini-pill credit spring-tap" onclick="creditWalletInterest('${w.id}')">⚡ Credit Interest</button>`
+            : '';
 
           return `
             <div class="wallet-card liquid-glass" id="card_${w.id}" style="animation-delay:${idx * 0.04}s;">
@@ -1608,7 +2481,10 @@
                   <span class="info-chip">Schedule: ${escapeHtml(w.creditingSchedule || 'Monthly')}</span>
                   <span class="info-chip">Yearly Net: +${formatPHP(interest.yearly)}</span>
                 </div>
+                ${interestSection}
                 <div class="wallet-actions">
+                  ${creditBtn}
+                  <button class="mini-pill spring-tap" onclick="filterByWallet('${w.id}')">History</button>
                   <button class="mini-pill spring-tap" onclick="openWalletModal('${w.id}')">Edit</button>
                   <button class="mini-pill del spring-tap" onclick="deleteWallet('${w.id}')">Delete</button>
                 </div>
@@ -1618,7 +2494,324 @@
         }).join('');
       }
 
+      // Savings Goals
+      renderGoals();
+
+      // Snapshots badge
+      const snaps = getSnapshots();
+      const badge = document.getElementById('snapshotCountBadge');
+      if (badge) badge.textContent = `${snaps.length} saved`;
+      const undoBtn = document.getElementById('undoSnapshotBtn');
+      if (undoBtn) undoBtn.textContent = snaps.length > 0 ? `Undo (${snaps.length})` : 'Undo Last Change';
+
+      // Hero Cashflow Dual-Line Graph
+      renderCashflowChart();
+
+      // Recent Activity
       renderActivity();
+    }
+
+    /* Interactive Income vs. Expenses Dual-Line Graph */
+    function toggleHeroChart() {
+      heroChartOpen = !heroChartOpen;
+      localStorage.setItem('finora_chart_open_v1', heroChartOpen ? '1' : '0');
+      syncHeroChartDrawerState();
+    }
+
+    function syncHeroChartDrawerState() {
+      const drawer = document.getElementById('heroCashflowDrawer');
+      const label = document.getElementById('heroChartToggleText');
+      if (drawer) drawer.classList.toggle('open', heroChartOpen);
+      if (label) label.textContent = heroChartOpen ? 'Graph ▴' : 'Graph ▾';
+    }
+
+    function setCashflowRange(range) {
+      cashflowRange = range;
+      ['7D', '30D', '6M'].forEach((r) => {
+        const btn = document.getElementById('cfRange' + r);
+        if (btn) btn.classList.toggle('active', r === range);
+      });
+      renderCashflowChart();
+    }
+
+    function formatCompactPHP(val) {
+      if (hideBalance) return '••••';
+      const n = Math.abs(Number(val) || 0);
+      if (n === 0) return '₱0';
+      if (n >= 1000000) return '₱' + (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+      if (n >= 1000) return '₱' + (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+      return '₱' + Math.round(n);
+    }
+
+    function buildCashflowBuckets(range) {
+      const txs = getTransactions();
+      const buckets = [];
+      const now = new Date();
+
+      if (range === '6M') {
+        for (let i = 5; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+          const prefix = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+          const label = d.toLocaleDateString('en-US', { month: 'short' });
+          const fullLabel = d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+          buckets.push({ key: prefix, label, fullLabel, income: 0, expense: 0 });
+        }
+        txs.forEach((t) => {
+          const amt = Number(t.amount) || 0;
+          if (amt <= 0 || (t.type !== 'income' && t.type !== 'expense')) return;
+          const mPrefix = (t.date || '').slice(0, 7);
+          const b = buckets.find((item) => item.key === mPrefix);
+          if (b) b[t.type] += amt;
+        });
+      } else {
+        const days = range === '30D' ? 30 : 7;
+        for (let i = days - 1; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+          const yyyy = d.getFullYear();
+          const mm = String(d.getMonth() + 1).padStart(2, '0');
+          const dd = String(d.getDate()).padStart(2, '0');
+          const iso = `${yyyy}-${mm}-${dd}`;
+          const label = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+          buckets.push({ key: iso, label, fullLabel: label, income: 0, expense: 0 });
+        }
+        txs.forEach((t) => {
+          const amt = Number(t.amount) || 0;
+          if (amt <= 0 || (t.type !== 'income' && t.type !== 'expense')) return;
+          const b = buckets.find((item) => item.key === t.date);
+          if (b) b[t.type] += amt;
+        });
+      }
+      return buckets;
+    }
+
+    function buildClampedSplinePath(pts, minY, maxY) {
+      if (!pts || pts.length === 0) return '';
+      if (pts.length === 1) return `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i === 0 ? i : i - 1];
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+
+        const cp1x = p1.x + (p2.x - p0.x) / 6;
+        const rawCp1y = p1.y + (p2.y - p0.y) / 6;
+        const cp1y = Math.max(minY, Math.min(maxY, rawCp1y));
+
+        const cp2x = p2.x - (p3.x - p1.x) / 6;
+        const rawCp2y = p2.y - (p3.y - p1.y) / 6;
+        const cp2y = Math.max(minY, Math.min(maxY, rawCp2y));
+
+        d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+      }
+      return d;
+    }
+
+    function renderMiniSparkline() {
+      const miniSvg = document.getElementById('heroMiniSparkline');
+      if (!miniSvg) return;
+      const buckets = buildCashflowBuckets('7D');
+      const maxVal = Math.max(1, ...buckets.map((b) => Math.max(b.income, b.expense)));
+      const w = 54, h = 22, padX = 2, topY = 3, botY = 19;
+      const stepX = (w - padX * 2) / Math.max(1, buckets.length - 1);
+
+      const incPts = buckets.map((b, i) => ({
+        x: padX + i * stepX,
+        y: botY - (b.income / maxVal) * (botY - topY)
+      }));
+      const expPts = buckets.map((b, i) => ({
+        x: padX + i * stepX,
+        y: botY - (b.expense / maxVal) * (botY - topY)
+      }));
+
+      const incPath = buildClampedSplinePath(incPts, topY, botY);
+      const expPath = buildClampedSplinePath(expPts, topY, botY);
+
+      miniSvg.innerHTML = `
+        <path d="${expPath}" stroke="var(--danger)" stroke-width="1.9" stroke-linecap="round" fill="none" opacity="0.88" />
+        <path d="${incPath}" stroke="var(--success)" stroke-width="2.1" stroke-linecap="round" fill="none" />
+      `;
+    }
+
+    function renderCashflowChart() {
+      syncHeroChartDrawerState();
+      renderMiniSparkline();
+
+      const buckets = buildCashflowBuckets(cashflowRange);
+      const totalInc = buckets.reduce((acc, b) => acc + b.income, 0);
+      const totalExp = buckets.reduce((acc, b) => acc + b.expense, 0);
+
+      const incEl = document.getElementById('cfTotalIncome');
+      const expEl = document.getElementById('cfTotalExpense');
+      if (incEl) incEl.textContent = `+${formatPHP(totalInc)}`;
+      if (expEl) expEl.textContent = `-${formatPHP(totalExp)}`;
+
+      const svg = document.getElementById('cashflowSvg');
+      if (!svg) return;
+
+      const W = 320;
+      const H = 124;
+      const padLeft = 40;
+      const padRight = 10;
+      const topY = 12;
+      const botY = 102;
+      const plotW = W - padLeft - padRight;
+      const plotH = botY - topY;
+
+      const rawMax = Math.max(...buckets.map((b) => Math.max(b.income, b.expense)));
+      const maxVal = rawMax > 0 ? rawMax * 1.15 : 1000;
+      const midVal = maxVal / 2;
+
+      const stepX = plotW / Math.max(1, buckets.length - 1);
+      const incPts = buckets.map((b, i) => ({
+        x: padLeft + i * stepX,
+        y: botY - (b.income / maxVal) * plotH
+      }));
+      const expPts = buckets.map((b, i) => ({
+        x: padLeft + i * stepX,
+        y: botY - (b.expense / maxVal) * plotH
+      }));
+
+      cashflowSeriesCache = buckets.map((b, i) => ({
+        ...b,
+        x: incPts[i].x,
+        incY: incPts[i].y,
+        expY: expPts[i].y
+      }));
+
+      const incLine = buildClampedSplinePath(incPts, topY, botY);
+      const expLine = buildClampedSplinePath(expPts, topY, botY);
+      const lastX = incPts[incPts.length - 1].x.toFixed(1);
+      const firstX = incPts[0].x.toFixed(1);
+      const incArea = `${incLine} L ${lastX} ${botY} L ${firstX} ${botY} Z`;
+      const expArea = `${expLine} L ${lastX} ${botY} L ${firstX} ${botY} Z`;
+
+      // X-axis tick indices
+      let labelIndices = [];
+      if (buckets.length <= 7) {
+        labelIndices = buckets.map((_, idx) => idx);
+      } else {
+        labelIndices = [0, 7, 14, 21, buckets.length - 1];
+      }
+
+      const xLabelsSvg = labelIndices.map((idx) => {
+        const pt = cashflowSeriesCache[idx];
+        const anchor = idx === 0 ? 'start' : idx === buckets.length - 1 ? 'end' : 'middle';
+        return `<text x="${pt.x.toFixed(1)}" y="118" text-anchor="${anchor}" fill="var(--muted)" font-size="9.5" font-weight="600">${escapeHtml(pt.label)}</text>`;
+      }).join('');
+
+      const showDots = buckets.length <= 7;
+      const dotsSvg = showDots ? cashflowSeriesCache.map((pt) => `
+        <circle cx="${pt.x.toFixed(1)}" cy="${pt.expY.toFixed(1)}" r="2.6" fill="var(--danger)" />
+        <circle cx="${pt.x.toFixed(1)}" cy="${pt.incY.toFixed(1)}" r="2.8" fill="var(--success)" />
+      `).join('') : '';
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="cfIncomeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--success)" stop-opacity="0.24" />
+            <stop offset="100%" stop-color="var(--success)" stop-opacity="0.0" />
+          </linearGradient>
+          <linearGradient id="cfExpenseGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--danger)" stop-opacity="0.20" />
+            <stop offset="100%" stop-color="var(--danger)" stop-opacity="0.0" />
+          </linearGradient>
+        </defs>
+
+        <!-- Horizontal Gridlines & Y-Axis Scale -->
+        <line x1="${padLeft}" y1="${topY}" x2="${W - padRight}" y2="${topY}" stroke="var(--glass-border)" stroke-dasharray="3 3" stroke-width="1" />
+        <text x="${padLeft - 5}" y="${topY + 3}" text-anchor="end" fill="var(--muted)" font-size="9" font-weight="600">${formatCompactPHP(maxVal)}</text>
+
+        <line x1="${padLeft}" y1="${(topY + botY) / 2}" x2="${W - padRight}" y2="${(topY + botY) / 2}" stroke="var(--glass-border)" stroke-dasharray="3 3" stroke-width="1" />
+        <text x="${padLeft - 5}" y="${(topY + botY) / 2 + 3}" text-anchor="end" fill="var(--muted)" font-size="9" font-weight="600">${formatCompactPHP(midVal)}</text>
+
+        <line x1="${padLeft}" y1="${botY}" x2="${W - padRight}" y2="${botY}" stroke="var(--glass-border)" stroke-width="1" />
+        <text x="${padLeft - 5}" y="${botY + 3}" text-anchor="end" fill="var(--muted)" font-size="9" font-weight="600">${hideBalance ? '••••' : '₱0'}</text>
+
+        <!-- Area Fills -->
+        <path d="${expArea}" fill="url(#cfExpenseGrad)" />
+        <path d="${incArea}" fill="url(#cfIncomeGrad)" />
+
+        <!-- Smooth Spline Lines -->
+        <path d="${expLine}" fill="none" stroke="var(--danger)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="${incLine}" fill="none" stroke="var(--success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+        ${dotsSvg}
+        ${xLabelsSvg}
+
+        <!-- Interactive Crosshair Overlay -->
+        <g id="cfHoverGroup" style="display:none;">
+          <line id="cfCrosshairLine" x1="0" y1="${topY}" x2="0" y2="${botY}" stroke="var(--primary-deep)" stroke-width="1.2" stroke-dasharray="2.5 2.5" opacity="0.65" />
+          <circle id="cfHoverExpDot" cx="0" cy="0" r="4.5" fill="var(--danger)" stroke="var(--white)" stroke-width="1.5" />
+          <circle id="cfHoverIncDot" cx="0" cy="0" r="4.8" fill="var(--success)" stroke="var(--white)" stroke-width="1.5" />
+        </g>
+      `;
+
+      resetCashflowReadout();
+    }
+
+    function scrubCashflowChart(event) {
+      const wrap = document.getElementById('cashflowChartWrap');
+      if (!wrap || cashflowSeriesCache.length === 0) return;
+      const rect = wrap.getBoundingClientRect();
+      const relX = ((event.clientX - rect.left) / Math.max(1, rect.width)) * 320;
+
+      let closest = cashflowSeriesCache[0];
+      let bestDist = Math.abs(relX - closest.x);
+      for (let i = 1; i < cashflowSeriesCache.length; i++) {
+        const d = Math.abs(relX - cashflowSeriesCache[i].x);
+        if (d < bestDist) {
+          bestDist = d;
+          closest = cashflowSeriesCache[i];
+        }
+      }
+
+      const hoverG = document.getElementById('cfHoverGroup');
+      const line = document.getElementById('cfCrosshairLine');
+      const incDot = document.getElementById('cfHoverIncDot');
+      const expDot = document.getElementById('cfHoverExpDot');
+      if (hoverG && line && incDot && expDot) {
+        hoverG.style.display = 'block';
+        line.setAttribute('x1', closest.x.toFixed(1));
+        line.setAttribute('x2', closest.x.toFixed(1));
+        incDot.setAttribute('cx', closest.x.toFixed(1));
+        incDot.setAttribute('cy', closest.incY.toFixed(1));
+        expDot.setAttribute('cx', closest.x.toFixed(1));
+        expDot.setAttribute('cy', closest.expY.toFixed(1));
+      }
+
+      const leftEl = document.getElementById('cfReadoutLeft');
+      const rightEl = document.getElementById('cfReadoutRight');
+      if (leftEl) {
+        leftEl.innerHTML = `<strong>${escapeHtml(closest.fullLabel)}</strong>`;
+      }
+      if (rightEl) {
+        rightEl.style.color = 'var(--text)';
+        rightEl.style.fontSize = '11px';
+        rightEl.innerHTML = `<span class="cf-val-income">+${formatPHP(closest.income)}</span> • <span class="cf-val-expense">-${formatPHP(closest.expense)}</span>`;
+      }
+    }
+
+    function resetCashflowReadout() {
+      const hoverG = document.getElementById('cfHoverGroup');
+      if (hoverG) hoverG.style.display = 'none';
+
+      const totalInc = cashflowSeriesCache.reduce((acc, b) => acc + b.income, 0);
+      const totalExp = cashflowSeriesCache.reduce((acc, b) => acc + b.expense, 0);
+      const net = totalInc - totalExp;
+      const netSign = net >= 0 ? '+' : '-';
+      const netClass = net >= 0 ? 'cf-val-income' : 'cf-val-expense';
+
+      const leftEl = document.getElementById('cfReadoutLeft');
+      const rightEl = document.getElementById('cfReadoutRight');
+      if (leftEl) {
+        leftEl.innerHTML = `Net (${cashflowRange}): <span class="${netClass}">${netSign}${formatPHP(Math.abs(net))}</span>`;
+      }
+      if (rightEl) {
+        rightEl.style.color = 'var(--muted)';
+        rightEl.style.fontSize = '10px';
+        rightEl.textContent = 'Tap or drag graph to inspect';
+      }
     }
 
     function toggleWalletCard(id) {
@@ -1626,36 +2819,511 @@
       if (card) card.classList.toggle('expanded');
     }
 
+    function creditWalletInterest(walletId) {
+      const wallets = getWallets();
+      const w = wallets.find((item) => item.id === walletId);
+      if (!w) return;
+      const creditable = getCreditableInterest(w);
+      const amt = creditable.amount > 0 ? creditable.amount : Number(calculateNetInterest(w).daily.toFixed(2));
+      if (amt <= 0) {
+        alert('Daily net interest is below ₱0.01 at the current balance.');
+        return;
+      }
+      pushSnapshot(`Credit interest to ${w.label}`);
+      w.balance = Number((Number(w.balance) + amt).toFixed(2));
+      w.lastInterestDate = todayISO();
+      setWallets(wallets);
+
+      addTransactionRecord({
+        id: 'tx_' + Date.now(),
+        type: 'income',
+        title: `${w.label} Interest`,
+        category: 'Interest',
+        walletId: w.id,
+        walletLabel: w.label,
+        amount: amt,
+        date: todayISO()
+      });
+
+      renderApp();
+    }
+
+    /* Savings Goals Logic */
+    function renderGoals() {
+      const goals = getGoals();
+      const el = document.getElementById('goalList');
+      if (goals.length === 0) {
+        el.innerHTML = `<div class="empty-state liquid-glass" style="padding:16px 18px;">No savings goals yet. Tap <strong>+ Goal</strong> to track targets like a gadget or emergency fund.</div>`;
+        return;
+      }
+
+      const today = new Date(todayISO() + 'T00:00:00');
+      el.innerHTML = goals.map((g, idx) => {
+        const target = Math.max(1, Number(g.targetAmount) || 1);
+        const saved = Math.max(0, Number(g.savedAmount) || 0);
+        const pct = Math.min(100, Math.round((saved / target) * 100));
+        let daysText = '';
+        if (g.deadline) {
+          const end = new Date(g.deadline + 'T00:00:00');
+          const diff = Math.ceil((end - today) / (1000 * 60 * 60 * 24));
+          daysText = diff > 0 ? ` • ${diff} days left` : diff === 0 ? ' • Due today' : ' • Past target date';
+        }
+        const statusStr = saved >= target ? ' • Target Reached!' : daysText;
+
+        return `
+          <div class="wallet-card liquid-glass" id="goal_${g.id}" style="animation-delay:${idx * 0.04}s;">
+            <div class="goal-top">
+              <div style="min-width:0; flex:1; cursor:pointer;" onclick="toggleGoalCard('${g.id}')">
+                <div class="wallet-name">${escapeHtml(g.name)}</div>
+                <div class="wallet-sub">${formatPHP(saved)} / ${formatPHP(target)} • ${pct}% Saved${statusStr}</div>
+              </div>
+              <button type="button" class="mini-pill spring-tap" onclick="openGoalDepositModal('${g.id}')">+ Deposit</button>
+            </div>
+            <div class="goal-progress-track" onclick="toggleGoalCard('${g.id}')" style="cursor:pointer;">
+              <div class="goal-progress-fill" style="width:${pct}%;"></div>
+            </div>
+            <div class="wallet-details">
+              <div class="wallet-actions">
+                <button class="mini-pill spring-tap" onclick="openGoalModal('${g.id}')">Edit</button>
+                <button class="mini-pill del spring-tap" onclick="deleteGoal('${g.id}')">Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleGoalCard(id) {
+      const card = document.getElementById('goal_' + id);
+      if (card) card.classList.toggle('expanded');
+    }
+
+    function openGoalModal(goalId = '') {
+      document.getElementById('editGoalId').value = goalId;
+      if (goalId) {
+        const g = getGoals().find((item) => item.id === goalId);
+        if (!g) return;
+        document.getElementById('goalModalTitle').textContent = 'Edit Savings Goal';
+        document.getElementById('goalName').value = g.name;
+        document.getElementById('goalTarget').value = g.targetAmount;
+        document.getElementById('goalSaved').value = g.savedAmount;
+        document.getElementById('goalDeadline').value = g.deadline || '';
+      } else {
+        document.getElementById('goalModalTitle').textContent = 'Add Savings Goal';
+        document.getElementById('goalName').value = '';
+        document.getElementById('goalTarget').value = '';
+        document.getElementById('goalSaved').value = '0';
+        document.getElementById('goalDeadline').value = '';
+      }
+      openModal('goalModal');
+    }
+
+    function saveGoal() {
+      const id = document.getElementById('editGoalId').value;
+      const name = document.getElementById('goalName').value.trim();
+      const targetAmount = evalMathExpr(document.getElementById('goalTarget').value);
+      const savedAmount = Math.max(0, evalMathExpr(document.getElementById('goalSaved').value));
+      const deadline = document.getElementById('goalDeadline').value;
+
+      if (!name) {
+        alert('Please enter a goal name.');
+        return;
+      }
+      if (targetAmount <= 0) {
+        alert('Please enter a valid target amount.');
+        return;
+      }
+
+      const goals = getGoals();
+      if (id) {
+        const idx = goals.findIndex((g) => g.id === id);
+        if (idx !== -1) goals[idx] = { id, name, targetAmount, savedAmount, deadline };
+      } else {
+        goals.push({ id: 'g_' + Date.now(), name, targetAmount, savedAmount, deadline });
+      }
+      setGoals(goals);
+      closeModal('goalModal');
+      renderApp();
+    }
+
+    function deleteGoal(id) {
+      const goals = getGoals();
+      const g = goals.find((item) => item.id === id);
+      if (!g) return;
+      if (!confirm(`Delete goal "${g.name}"?`)) return;
+      pushSnapshot(`Delete goal ${g.name}`);
+      setGoals(goals.filter((item) => item.id !== id));
+      renderApp();
+    }
+
+    function openGoalDepositModal(goalId) {
+      const wallets = getWallets();
+      if (wallets.length === 0) {
+        alert('Add a wallet first to deposit into a goal.');
+        return;
+      }
+      const g = getGoals().find((item) => item.id === goalId);
+      if (!g) return;
+      document.getElementById('depositGoalId').value = goalId;
+      document.getElementById('goalDepositTitle').textContent = `Deposit to ${g.name}`;
+      document.getElementById('goalDepositAmount').value = '';
+      document.getElementById('goalDepositMathTag').style.display = 'none';
+      populateDepositWalletDropdown(wallets[0].id);
+      openModal('goalDepositModal');
+    }
+
+    function populateDepositWalletDropdown(selectedId) {
+      const wallets = getWallets();
+      const activeW = wallets.find((w) => w.id === selectedId) || wallets[0];
+      const preset = PRESETS[activeW.provider] || { color: '#2D4232' };
+      document.getElementById('depositWalletId').value = activeW.id;
+      document.getElementById('depositWalletDot').style.background = preset.color;
+      document.getElementById('depositWalletLabel').textContent = `${activeW.label} (${formatPHPAlways(activeW.balance)})`;
+
+      document.getElementById('depositWalletMenu').innerHTML = wallets.map((w) => {
+        const isSel = w.id === activeW.id;
+        return `
+          <button type="button" class="dropdown-option ${isSel ? 'selected' : ''}" onclick="selectDepositWallet('${w.id}')">
+            <span>${escapeHtml(w.label)} (${formatPHPAlways(w.balance)})</span>
+            <span>${isSel ? '✓' : ''}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDepositWallet(id) {
+      populateDepositWalletDropdown(id);
+      closeAllDropdowns();
+    }
+
+    function confirmGoalDeposit() {
+      const goalId = document.getElementById('depositGoalId').value;
+      const walletId = document.getElementById('depositWalletId').value;
+      const amount = evalMathExpr(document.getElementById('goalDepositAmount').value);
+
+      if (amount <= 0) {
+        alert('Enter a valid deposit amount.');
+        return;
+      }
+
+      const wallets = getWallets();
+      const goals = getGoals();
+      const w = wallets.find((item) => item.id === walletId);
+      const g = goals.find((item) => item.id === goalId);
+      if (!w || !g) return;
+
+      if (w.balance < amount) {
+        alert(`Insufficient balance in ${w.label}.`);
+        return;
+      }
+
+      pushSnapshot(`Deposit to ${g.name}`);
+      w.balance = Number((Number(w.balance) - amount).toFixed(2));
+      g.savedAmount = Number((Number(g.savedAmount) + amount).toFixed(2));
+
+      setWallets(wallets);
+      setGoals(goals);
+      addTransactionRecord({
+        id: 'tx_' + Date.now(),
+        type: 'expense',
+        title: `Goal: ${g.name}`,
+        category: 'Savings Goal',
+        walletId: w.id,
+        walletLabel: w.label,
+        goalId: g.id,
+        amount,
+        date: todayISO()
+      });
+
+      closeModal('goalDepositModal');
+      renderApp();
+    }
+
+    /* Activity Filtering, Search & 450ms Long-Press Drawer */
+    function onSearchActivity(val) {
+      searchQuery = String(val || '').trim().toLowerCase();
+      const clearBtn = document.getElementById('searchClearBtn');
+      if (clearBtn) clearBtn.style.display = searchQuery ? 'flex' : 'none';
+      renderActivity();
+    }
+
+    function clearActivitySearch() {
+      document.getElementById('activitySearchInput').value = '';
+      onSearchActivity('');
+    }
+
     function setActivityFilter(filter, btnEl) {
       activityFilter = filter;
-      document.querySelectorAll('#activityFilters .filter-chip').forEach((el) => el.classList.remove('active'));
+      document.querySelectorAll('#activityTypeFilters .type-seg-btn').forEach((el) => {
+        el.classList.remove('active');
+      });
       if (btnEl) btnEl.classList.add('active');
       renderActivity();
     }
 
-    function renderActivity() {
-      const txs = getTransactions().filter((t) => activityFilter === 'all' || t.type === activityFilter);
-      const el = document.getElementById('activityList');
+    function setDateFilter(mode, btnEl) {
+      dateFilter = mode;
+      ['dateFilterAll', 'dateFilterMonth', 'dateFilterLastMonth'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
+      if (btnEl) btnEl.classList.add('active');
+      renderActivity();
+    }
 
+    function filterByWallet(walletId) {
+      walletFilterId = walletId;
+      renderActivity();
+      navActivity();
+    }
+
+    function clearWalletFilter() {
+      walletFilterId = '';
+      renderActivity();
+    }
+
+    function getLastMonthPrefix() {
+      const d = new Date();
+      d.setDate(1);
+      d.setMonth(d.getMonth() - 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function renderActivity() {
+      const wallets = getWallets();
+      const filterRow = document.getElementById('activityPeriodFilters');
+      const existingWalletChip = document.getElementById('walletFilterChip');
+      if (existingWalletChip) existingWalletChip.remove();
+
+      if (walletFilterId) {
+        const targetW = wallets.find((w) => w.id === walletFilterId);
+        const wName = targetW ? targetW.label : 'Wallet';
+        const chip = document.createElement('button');
+        chip.id = 'walletFilterChip';
+        chip.className = 'filter-chip wallet-badge spring-tap';
+        chip.textContent = `${wName} ×`;
+        chip.onclick = clearWalletFilter;
+        filterRow.prepend(chip);
+      }
+
+      const thisMonthPrefix = todayISO().slice(0, 7);
+      const lastMonthPrefix = getLastMonthPrefix();
+
+      const txs = getTransactions().filter((t) => {
+        if (activityFilter !== 'all' && t.type !== activityFilter) return false;
+        if (dateFilter === 'month' && !(t.date || '').startsWith(thisMonthPrefix)) return false;
+        if (dateFilter === 'lastMonth' && !(t.date || '').startsWith(lastMonthPrefix)) return false;
+        if (walletFilterId) {
+          const targetW = wallets.find((w) => w.id === walletFilterId);
+          const matchesId = t.walletId === walletFilterId || t.fromWalletId === walletFilterId || t.toWalletId === walletFilterId;
+          const matchesLabel = targetW && (t.walletLabel === targetW.label || (t.title || '').includes(targetW.label));
+          if (!matchesId && !matchesLabel) return false;
+        }
+        if (searchQuery) {
+          const hay = `${t.title || ''} ${t.category || ''} ${t.walletLabel || ''} ${t.date || ''}`.toLowerCase();
+          if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+
+      let filteredInflow = 0;
+      let filteredOutflow = 0;
+      txs.forEach((t) => {
+        const amt = Number(t.amount) || 0;
+        if (t.type === 'income') filteredInflow += amt;
+        if (t.type === 'expense') filteredOutflow += amt;
+      });
+      const inflowEl = document.getElementById('actSummaryInflow');
+      const outflowEl = document.getElementById('actSummaryOutflow');
+      const countEl = document.getElementById('actSummaryCount');
+      if (inflowEl) inflowEl.textContent = `+${formatPHP(filteredInflow)}`;
+      if (outflowEl) outflowEl.textContent = `-${formatPHP(filteredOutflow)}`;
+      if (countEl) countEl.textContent = String(txs.length);
+
+      const el = document.getElementById('activityList');
       if (txs.length === 0) {
-        el.innerHTML = `<div class="empty-state liquid-glass">No activity recorded here yet. Tap the center <strong>+</strong> button below to log an expense or income.</div>`;
+        el.innerHTML = `<div class="empty-state liquid-glass">No matching activity found. Tap the center <strong>+</strong> button below to log an expense or income.</div>`;
         return;
       }
 
       el.innerHTML = txs.map((t) => {
         const sign = t.type === 'expense' ? '-' : t.type === 'income' ? '+' : '';
         const amtText = t.amount > 0 ? `${sign}${formatPHP(t.amount)}` : '';
-        const subtitle = [t.category, t.walletLabel, t.date].filter(Boolean).join(' • ');
+        const feeNote = t.fee > 0 ? `Fee ${formatPHPAlways(t.fee)}` : '';
+        const subtitle = [t.category, t.walletLabel, feeNote, t.date].filter(Boolean).join(' • ');
+        const isExpanded = expandedTxId === t.id;
+
+        let reversalHint = 'Remove this log entry from activity history.';
+        if (t.amount > 0) {
+          if (t.type === 'expense') {
+            reversalHint = `Delete refunds ${formatPHPAlways(t.amount)} back to ${escapeHtml(t.walletLabel || 'wallet')}.`;
+          } else if (t.type === 'income') {
+            reversalHint = `Delete subtracts ${formatPHPAlways(t.amount)} from ${escapeHtml(t.walletLabel || 'wallet')}.`;
+          } else if (t.type === 'transfer') {
+            reversalHint = `Delete reverses transfer between wallets.`;
+          }
+        }
+
+        const editBtnHtml = t.type !== 'transfer'
+          ? `<button type="button" class="tx-action-btn spring-tap" onclick="event.stopPropagation(); openEditTransaction('${t.id}')">✏️ Edit</button>`
+          : `<button type="button" class="tx-action-btn spring-tap" style="opacity:0.65;" onclick="event.stopPropagation(); alert('To modify a transfer, delete it (which reverses both wallets) and create a new transfer.')">⇄ Transfer</button>`;
+
         return `
-          <div class="tx-card liquid-glass">
-            <div style="min-width:0;">
-              <div class="tx-title">${escapeHtml(t.title)}</div>
-              <div class="tx-meta">${escapeHtml(subtitle)}</div>
+          <div class="tx-card liquid-glass ${isExpanded ? 'expanded' : ''}" id="tx_${t.id}"
+               onpointerdown="startTxLongPress(event, '${t.id}')"
+               onpointermove="moveTxLongPress(event)"
+               onpointerup="cancelTxLongPress()"
+               onpointercancel="cancelTxLongPress()"
+               onclick="event.stopPropagation()">
+            <div class="tx-card-top">
+              <div style="min-width:0;">
+                <div class="tx-title">${escapeHtml(t.title)}</div>
+                <div class="tx-meta">${escapeHtml(subtitle)}</div>
+              </div>
+              ${amtText ? `<div class="tx-amt ${t.type}">${amtText}</div>` : ''}
             </div>
-            ${amtText ? `<div class="tx-amt ${t.type}">${amtText}</div>` : ''}
+
+            <div class="tx-drawer">
+              <div class="tx-drawer-hint">${reversalHint}</div>
+              <div class="tx-drawer-actions">
+                ${editBtnHtml}
+                <button type="button" class="tx-action-btn del spring-tap" onclick="event.stopPropagation(); deleteTransaction('${t.id}')">🗑️ Delete</button>
+              </div>
+            </div>
           </div>
         `;
       }).join('');
+    }
+
+    function startTxLongPress(event, txId) {
+      if (event.button && event.button !== 0) return;
+      if (event.target && event.target.closest('button')) return;
+      cancelTxLongPress();
+      pressStartX = event.clientX;
+      pressStartY = event.clientY;
+      const card = document.getElementById('tx_' + txId);
+      if (card) card.classList.add('pressing');
+
+      longPressTimer = setTimeout(() => {
+        if (card) card.classList.remove('pressing');
+        if (navigator.vibrate) {
+          try { navigator.vibrate(18); } catch {}
+        }
+        expandedTxId = expandedTxId === txId ? '' : txId;
+        suppressNextClick = true;
+        renderActivity();
+      }, 450);
+    }
+
+    function moveTxLongPress(event) {
+      if (!longPressTimer) return;
+      const dx = Math.abs(event.clientX - pressStartX);
+      const dy = Math.abs(event.clientY - pressStartY);
+      if (dx > 8 || dy > 8) {
+        cancelTxLongPress();
+      }
+    }
+
+    function cancelTxLongPress() {
+      if (longPressTimer) {
+        clearTimeout(longPressTimer);
+        longPressTimer = null;
+      }
+      document.querySelectorAll('.tx-card.pressing').forEach((el) => el.classList.remove('pressing'));
+    }
+
+    function applyTxBalanceEffect(tx, wallets, goals, multiplier) {
+      // multiplier = +1 to apply transaction, -1 to reverse transaction
+      const amt = Number(tx.amount) || 0;
+      if (amt <= 0) return;
+
+      if (tx.type === 'expense') {
+        const w = wallets.find((item) => item.id === tx.walletId) || wallets.find((item) => item.label === tx.walletLabel);
+        if (w) {
+          w.balance = Number((Number(w.balance) - multiplier * amt).toFixed(2));
+        }
+        if (tx.goalId) {
+          const g = goals.find((item) => item.id === tx.goalId);
+          if (g) {
+            g.savedAmount = Math.max(0, Number((Number(g.savedAmount) + multiplier * amt).toFixed(2)));
+          }
+        }
+      } else if (tx.type === 'income') {
+        const w = wallets.find((item) => item.id === tx.walletId) || wallets.find((item) => item.label === tx.walletLabel);
+        if (w) {
+          w.balance = Number((Number(w.balance) + multiplier * amt).toFixed(2));
+        }
+      } else if (tx.type === 'transfer') {
+        const fee = Number(tx.fee) || 0;
+        let fromW = wallets.find((item) => item.id === tx.fromWalletId);
+        let toW = wallets.find((item) => item.id === tx.toWalletId);
+        if ((!fromW || !toW) && (tx.title || '').includes('→')) {
+          const parts = tx.title.split('→').map((s) => s.trim());
+          if (!fromW) fromW = wallets.find((item) => item.label === parts[0]);
+          if (!toW) toW = wallets.find((item) => item.label === parts[1]);
+        }
+        if (fromW) {
+          fromW.balance = Number((Number(fromW.balance) - multiplier * (amt + fee)).toFixed(2));
+        }
+        if (toW) {
+          toW.balance = Number((Number(toW.balance) + multiplier * amt).toFixed(2));
+        }
+      }
+    }
+
+    function deleteTransaction(txId) {
+      const txs = getTransactions();
+      const target = txs.find((t) => t.id === txId);
+      if (!target) return;
+
+      let confirmMsg = `Delete "${target.title}"?`;
+      if (target.amount > 0) {
+        if (target.type === 'expense') {
+          confirmMsg = `Delete "${target.title}" and refund ${formatPHPAlways(target.amount)} back to ${target.walletLabel || 'your wallet'}?`;
+        } else if (target.type === 'income') {
+          confirmMsg = `Delete "${target.title}" and subtract ${formatPHPAlways(target.amount)} from ${target.walletLabel || 'your wallet'}?`;
+        } else if (target.type === 'transfer') {
+          confirmMsg = `Delete transfer "${target.title}" (${formatPHPAlways(target.amount)}) and reverse both wallet balances?`;
+        }
+      }
+
+      if (!confirm(confirmMsg)) return;
+
+      pushSnapshot(`Delete "${target.title}"`);
+      const wallets = getWallets();
+      const goals = getGoals();
+      applyTxBalanceEffect(target, wallets, goals, -1);
+
+      setWallets(wallets);
+      setGoals(goals);
+      setTransactions(txs.filter((t) => t.id !== txId));
+      expandedTxId = '';
+      renderApp();
+    }
+
+    function openEditTransaction(txId) {
+      const txs = getTransactions();
+      const target = txs.find((t) => t.id === txId);
+      if (!target || target.type === 'transfer') return;
+
+      document.getElementById('editingTxId').value = target.id;
+      document.getElementById('txModalTitle').textContent = 'Edit Transaction';
+      document.getElementById('txSubmitBtn').textContent = 'Update Transaction';
+      document.getElementById('quickPresetsField').style.display = 'none';
+
+      setTxType(target.type);
+      selectedCategory = target.category || 'Food';
+      renderCategoryPills();
+
+      const wallets = getWallets();
+      const matchedW = wallets.find((w) => w.id === target.walletId) || wallets.find((w) => w.label === target.walletLabel);
+      populateTxWalletDropdown(matchedW ? matchedW.id : '');
+
+      document.getElementById('txAmount').value = target.amount;
+      document.getElementById('txAmountMathTag').style.display = 'none';
+      document.getElementById('txDate').value = target.date || todayISO();
+      document.getElementById('txNote').value = target.title === target.category ? '' : target.title;
+      openModal('transactionModal');
     }
 
     function escapeHtml(str) {
@@ -1667,21 +3335,47 @@
     }
 
     /* Navigation & Modals */
+    function handleBodyClick(event) {
+      if (suppressNextClick) {
+        suppressNextClick = false;
+        return;
+      }
+      closeAllDropdowns();
+      if (expandedTxId && !event.target.closest('.tx-card')) {
+        expandedTxId = '';
+        renderActivity();
+      }
+    }
+
     function setActiveDock(id) {
       document.querySelectorAll('.dock-item').forEach((el) => el.classList.remove('active'));
       const target = document.getElementById(id);
       if (target) target.classList.add('active');
     }
 
-    function navHome() {
-      setActiveDock('dockHome');
+    function switchTab(tab) {
+      activeTab = (tab === 'activity' || tab === 'settings') ? tab : 'home';
+      const homeEl = document.getElementById('homeView');
+      const actEl = document.getElementById('activityView');
+      const setEl = document.getElementById('settingsView');
+      if (homeEl) homeEl.style.display = activeTab === 'home' ? 'block' : 'none';
+      if (actEl) actEl.style.display = activeTab === 'activity' ? 'block' : 'none';
+      if (setEl) setEl.style.display = activeTab === 'settings' ? 'block' : 'none';
+      const dockMap = { home: 'dockHome', activity: 'dockActivity', settings: 'dockSettings' };
+      setActiveDock(dockMap[activeTab]);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function scrollToActivity() {
-      setActiveDock('dockActivity');
-      const el = document.getElementById('activityFilters');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    function navHome() {
+      switchTab('home');
+    }
+
+    function navActivity() {
+      switchTab('activity');
+    }
+
+    function navSettings() {
+      switchTab('settings');
     }
 
     function openModal(id) {
@@ -1692,7 +3386,8 @@
     function closeModal(id) {
       closeAllDropdowns();
       document.getElementById(id).classList.remove('open');
-      setActiveDock('dockHome');
+      const dockMap = { home: 'dockHome', activity: 'dockActivity', settings: 'dockSettings' };
+      setActiveDock(dockMap[activeTab] || 'dockHome');
     }
 
     function backdropClose(event, id) {
@@ -1701,7 +3396,6 @@
       }
     }
 
-    /* Custom Anchored Liquid Glass Dropdown Helpers */
     function toggleGlassDropdown(menuId) {
       const target = document.getElementById(menuId);
       const isOpen = target.classList.contains('open');
@@ -1713,20 +3407,96 @@
       document.querySelectorAll('.glass-dropdown-menu').forEach((m) => m.classList.remove('open'));
     }
 
-    /* Add Transaction Modal Logic */
+    /* Add / Edit Transaction Modal Logic + Presets + Custom Categories */
     function setTxType(type) {
       currentTxType = type;
       document.getElementById('segExpense').classList.toggle('active', type === 'expense');
       document.getElementById('segIncome').classList.toggle('active', type === 'income');
     }
 
-    function renderCategoryPills() {
-      const grid = document.getElementById('categoryGrid');
-      grid.innerHTML = CATEGORIES.map((cat) => `
-        <button type="button" class="cat-pill spring-tap ${cat === selectedCategory ? 'active' : ''}" onclick="selectCategory('${cat}')">
-          ${cat}
+    function renderPresetPills() {
+      const presets = getTxPresets();
+      const row = document.getElementById('presetRow');
+      row.innerHTML = presets.map((p) => `
+        <button type="button" class="preset-pill spring-tap" onclick="applyTxPreset('${p.id}')">
+          + ${escapeHtml(p.label)} ${formatPHPAlways(p.amount).replace('.00', '')}
         </button>
-      `).join('');
+      `).join('') + `
+        <button type="button" class="preset-pill custom-btn spring-tap" onclick="toggleNewPresetBox()">+ Custom</button>
+      `;
+    }
+
+    function applyTxPreset(presetId) {
+      const p = getTxPresets().find((item) => item.id === presetId);
+      if (!p) return;
+      setTxType(p.type || 'expense');
+      selectedCategory = p.category || 'Food';
+      renderCategoryPills();
+      document.getElementById('txAmount').value = p.amount;
+      document.getElementById('txAmountMathTag').style.display = 'none';
+      document.getElementById('txNote').value = p.label;
+    }
+
+    function toggleNewPresetBox(forceState) {
+      const box = document.getElementById('newPresetBox');
+      const open = typeof forceState === 'boolean' ? forceState : !box.classList.contains('open');
+      box.classList.toggle('open', open);
+    }
+
+    function saveNewPreset() {
+      const label = document.getElementById('newPresetLabel').value.trim();
+      const amount = evalMathExpr(document.getElementById('newPresetAmount').value);
+      if (!label || amount <= 0) {
+        alert('Enter a preset label and valid amount.');
+        return;
+      }
+      const list = getTxPresets();
+      list.push({
+        id: 'p_' + Date.now(),
+        label,
+        type: currentTxType,
+        amount,
+        category: selectedCategory
+      });
+      setTxPresets(list);
+      document.getElementById('newPresetLabel').value = '';
+      document.getElementById('newPresetAmount').value = '';
+      toggleNewPresetBox(false);
+      renderPresetPills();
+    }
+
+    function renderCategoryPills() {
+      const cats = getCategories();
+      const grid = document.getElementById('categoryGrid');
+      grid.innerHTML = cats.map((cat) => `
+        <button type="button" class="cat-pill spring-tap ${cat === selectedCategory ? 'active' : ''}" onclick="selectCategory('${escapeHtml(cat)}')">
+          ${escapeHtml(cat)}
+        </button>
+      `).join('') + `
+        <button type="button" class="cat-pill add-cat spring-tap" onclick="toggleNewCategoryBox()">+ Custom</button>
+      `;
+    }
+
+    function toggleNewCategoryBox(forceState) {
+      const box = document.getElementById('newCategoryBox');
+      const open = typeof forceState === 'boolean' ? forceState : !box.classList.contains('open');
+      box.classList.toggle('open', open);
+      if (open) document.getElementById('newCategoryInput').focus();
+    }
+
+    function saveNewCategory() {
+      const raw = document.getElementById('newCategoryInput').value.trim();
+      if (!raw) return;
+      const cats = getCategories();
+      if (!cats.includes(raw)) {
+        const customOnly = cats.filter((c) => !DEFAULT_CATEGORIES.includes(c));
+        customOnly.push(raw);
+        localStorage.setItem(CATS_KEY, JSON.stringify(customOnly));
+      }
+      selectedCategory = raw;
+      document.getElementById('newCategoryInput').value = '';
+      toggleNewCategoryBox(false);
+      renderCategoryPills();
     }
 
     function selectCategory(cat) {
@@ -1777,21 +3547,31 @@
     }
 
     function openTransactionModal() {
+      document.getElementById('editingTxId').value = '';
+      document.getElementById('txModalTitle').textContent = 'Add Transaction';
+      document.getElementById('txSubmitBtn').textContent = 'Save Transaction';
+      document.getElementById('quickPresetsField').style.display = 'block';
+      toggleNewPresetBox(false);
+      toggleNewCategoryBox(false);
+
       setTxType('expense');
       selectedCategory = 'Food';
+      renderPresetPills();
       renderCategoryPills();
       populateTxWalletDropdown();
       document.getElementById('txAmount').value = '';
+      document.getElementById('txAmountMathTag').style.display = 'none';
       document.getElementById('txNote').value = '';
-      document.getElementById('txDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('txDate').value = todayISO();
       openModal('transactionModal');
     }
 
     function saveTransaction() {
-      const amount = parseFloat(document.getElementById('txAmount').value) || 0;
+      const editingId = document.getElementById('editingTxId').value;
+      const amount = evalMathExpr(document.getElementById('txAmount').value);
       const walletId = document.getElementById('txSelectedWalletId').value;
       const note = document.getElementById('txNote').value.trim();
-      const dateVal = document.getElementById('txDate').value || new Date().toISOString().slice(0, 10);
+      const dateVal = document.getElementById('txDate').value || todayISO();
 
       if (amount <= 0) {
         alert('Please enter a valid amount.');
@@ -1803,6 +3583,52 @@
       }
 
       const wallets = getWallets();
+      const goals = getGoals();
+      const txs = getTransactions();
+
+      if (editingId) {
+        const oldIdx = txs.findIndex((t) => t.id === editingId);
+        if (oldIdx === -1) return;
+        const oldTx = txs[oldIdx];
+        const targetWallet = wallets.find((w) => w.id === walletId);
+        if (!targetWallet) return;
+
+        // Calculate simulated balance after reversing oldTx
+        const oldWallet = wallets.find((w) => w.id === oldTx.walletId) || wallets.find((w) => w.label === oldTx.walletLabel);
+        let projectedTargetBal = Number(targetWallet.balance);
+        if (oldWallet && oldWallet.id === targetWallet.id) {
+          projectedTargetBal += oldTx.type === 'expense' ? Number(oldTx.amount) : -Number(oldTx.amount);
+        }
+        if (currentTxType === 'expense' && projectedTargetBal < amount) {
+          alert(`Insufficient balance in ${targetWallet.label}.`);
+          return;
+        }
+
+        pushSnapshot(`Edit "${oldTx.title}"`);
+        applyTxBalanceEffect(oldTx, wallets, goals, -1);
+
+        const updatedTx = {
+          ...oldTx,
+          type: currentTxType,
+          title: note || selectedCategory,
+          category: selectedCategory,
+          walletId: targetWallet.id,
+          walletLabel: targetWallet.label,
+          amount,
+          date: dateVal
+        };
+        applyTxBalanceEffect(updatedTx, wallets, goals, +1);
+        txs[oldIdx] = updatedTx;
+
+        setWallets(wallets);
+        setGoals(goals);
+        setTransactions(txs);
+        expandedTxId = '';
+        closeModal('transactionModal');
+        renderApp();
+        return;
+      }
+
       const wallet = wallets.find((w) => w.id === walletId);
       if (!wallet) return;
 
@@ -1822,6 +3648,7 @@
         type: currentTxType,
         title: note || selectedCategory,
         category: selectedCategory,
+        walletId: wallet.id,
         walletLabel: wallet.label,
         amount,
         date: dateVal
@@ -1831,7 +3658,7 @@
       renderApp();
     }
 
-    /* Add / Edit Wallet Logic */
+    /* Add / Edit Wallet Logic (Clean Activity Feed — no ₱0.00 clutter logs) */
     function renderProviderDropdown(selectedProvider) {
       const menu = document.getElementById('providerMenu');
       const preset = PRESETS[selectedProvider] || { color: '#2D4232' };
@@ -1942,20 +3769,24 @@
       if (id) {
         const idx = wallets.findIndex((w) => w.id === id);
         if (idx !== -1) {
-          wallets[idx] = { id, provider, label, balance, interestEnabled, annualRate, withholdingTax, eligibleCap, creditingSchedule };
-          addTransactionRecord({
-            id: 'tx_' + Date.now(),
-            type: 'transfer',
-            title: `Updated ${label}`,
-            category: 'Wallet',
-            walletLabel: formatPHPAlways(balance),
-            amount: 0,
-            date: new Date().toISOString().slice(0, 10)
-          });
+          const prev = wallets[idx];
+          wallets[idx] = {
+            ...prev,
+            id,
+            provider,
+            label,
+            balance,
+            interestEnabled,
+            annualRate,
+            withholdingTax,
+            eligibleCap,
+            creditingSchedule
+          };
         }
       } else {
+        const newId = 'w_' + Date.now();
         wallets.push({
-          id: 'w_' + Date.now(),
+          id: newId,
           provider,
           label,
           balance,
@@ -1963,17 +3794,21 @@
           annualRate,
           withholdingTax,
           eligibleCap,
-          creditingSchedule
+          creditingSchedule,
+          lastInterestDate: todayISO()
         });
-        addTransactionRecord({
-          id: 'tx_' + Date.now(),
-          type: 'income',
-          title: `Added ${label}`,
-          category: provider,
-          walletLabel: label,
-          amount: balance,
-          date: new Date().toISOString().slice(0, 10)
-        });
+        if (balance > 0) {
+          addTransactionRecord({
+            id: 'tx_' + Date.now(),
+            type: 'income',
+            title: `Added ${label}`,
+            category: provider,
+            walletId: newId,
+            walletLabel: label,
+            amount: balance,
+            date: todayISO()
+          });
+        }
       }
 
       setWallets(wallets);
@@ -1986,11 +3821,13 @@
       const target = wallets.find((w) => w.id === id);
       if (!target) return;
       if (!confirm(`Delete "${target.label}"?`)) return;
+      pushSnapshot(`Delete wallet ${target.label}`);
+      if (walletFilterId === id) walletFilterId = '';
       setWallets(wallets.filter((w) => w.id !== id));
       renderApp();
     }
 
-    /* Transfer Between Wallets Logic (With Anchored Liquid Glass Dropdowns) */
+    /* Transfer Between Wallets Logic (With Fee Support) */
     function renderTransferDropdowns(fromId, toId) {
       const wallets = getWallets();
       const fromW = wallets.find((w) => w.id === fromId) || wallets[0];
@@ -2040,6 +3877,7 @@
       }
       renderTransferDropdowns(wallets[0].id, wallets[1].id);
       document.getElementById('transferAmount').value = '';
+      document.getElementById('transferFee').value = '0';
       setActiveDock('dockTransfer');
       openModal('transferModal');
     }
@@ -2047,7 +3885,8 @@
     function executeTransfer() {
       const fromId = document.getElementById('fromWalletId').value;
       const toId = document.getElementById('toWalletId').value;
-      const amount = parseFloat(document.getElementById('transferAmount').value) || 0;
+      const amount = evalMathExpr(document.getElementById('transferAmount').value);
+      const fee = Math.max(0, parseFloat(document.getElementById('transferFee').value) || 0);
 
       if (fromId === toId) {
         alert('Please choose two different wallets.');
@@ -2063,12 +3902,13 @@
       const toW = wallets.find((w) => w.id === toId);
       if (!fromW || !toW) return;
 
-      if (fromW.balance < amount) {
-        alert(`Insufficient balance in ${fromW.label}.`);
+      const totalDeduction = Number((amount + fee).toFixed(2));
+      if (fromW.balance < totalDeduction) {
+        alert(`Insufficient balance in ${fromW.label} (needs ${formatPHPAlways(totalDeduction)} including fee).`);
         return;
       }
 
-      fromW.balance = Number((fromW.balance - amount).toFixed(2));
+      fromW.balance = Number((fromW.balance - totalDeduction).toFixed(2));
       toW.balance = Number((toW.balance + amount).toFixed(2));
 
       setWallets(wallets);
@@ -2078,19 +3918,64 @@
         title: `${fromW.label} → ${toW.label}`,
         category: 'Transfer',
         walletLabel: 'Internal',
+        fromWalletId: fromW.id,
+        toWalletId: toW.id,
+        fee,
         amount,
-        date: new Date().toISOString().slice(0, 10)
+        date: todayISO()
       });
 
       closeModal('transferModal');
       renderApp();
     }
 
-    /* JSON Backup & Restore */
+    /* CSV Export & JSON Backup / Restore */
+    async function exportTransactionsCSV() {
+      const txs = getTransactions();
+      if (txs.length === 0) {
+        alert('No transactions to export yet.');
+        return;
+      }
+      const rows = [['Date', 'Type', 'Title', 'Category', 'Wallet', 'Amount', 'Fee']];
+      txs.forEach((t) => {
+        rows.push([
+          t.date || '',
+          t.type || '',
+          '"' + String(t.title || '').replace(/"/g, '""') + '"',
+          '"' + String(t.category || '').replace(/"/g, '""') + '"',
+          '"' + String(t.walletLabel || '').replace(/"/g, '""') + '"',
+          Number(t.amount || 0).toFixed(2),
+          Number(t.fee || 0).toFixed(2)
+        ]);
+      });
+      const csvContent = rows.map((r) => r.join(',')).join('\n');
+      const fileName = `finora-transactions-${todayISO()}.csv`;
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const file = new File([blob], fileName, { type: 'text/csv' });
+
+      try {
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: 'Finora CSV Export' });
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        if (err.name !== 'AbortError') alert('CSV export failed: ' + err.message);
+      }
+    }
+
     function buildBackupPayload() {
       const records = {};
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
+        if (key === SNAPSHOTS_KEY) continue;
         records[key] = localStorage.getItem(key);
       }
       return JSON.stringify({
@@ -2104,8 +3989,7 @@
     async function exportFinoraBackup() {
       try {
         const jsonString = buildBackupPayload();
-        const dateStamp = new Date().toISOString().slice(0, 10);
-        const fileName = `finora-backup-${dateStamp}.json`;
+        const fileName = `finora-backup-${todayISO()}.json`;
         const blob = new Blob([jsonString], { type: 'application/json' });
         const file = new File([blob], fileName, { type: 'application/json' });
 
@@ -2152,7 +4036,6 @@
       try {
         parsed = JSON.parse(trimmed);
       } catch (firstErr) {
-        // Fallback: normalize curly quotes if pasted from iOS Notes or Messenger
         const normalized = trimmed
           .replace(/[\u201C\u201D]/g, '"')
           .replace(/[\u2018\u2019]/g, "'");
@@ -2169,10 +4052,14 @@
       );
       if (!confirmed) return false;
 
+      const savedTheme = localStorage.getItem(THEME_KEY);
       localStorage.clear();
       Object.entries(parsed.data).forEach(([key, value]) => {
         localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
       });
+      if (savedTheme && !localStorage.getItem(THEME_KEY)) {
+        localStorage.setItem(THEME_KEY, savedTheme);
+      }
 
       alert('Backup restored successfully!');
       location.reload();
@@ -2212,6 +4099,7 @@
       });
     }
 
+    applyTheme(localStorage.getItem(THEME_KEY) || 'light');
     renderApp();
   </script>
 </body>
