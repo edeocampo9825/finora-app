@@ -40,20 +40,37 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
+    html, body {
+      touch-action: manipulation;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(168, 192, 173, 0.34) 0%, transparent 42%),
-        radial-gradient(circle at 88% 22%, rgba(218, 210, 193, 0.45) 0%, transparent 46%),
-        radial-gradient(circle at 50% 85%, rgba(168, 192, 173, 0.25) 0%, transparent 50%);
-      background-attachment: fixed;
       color: var(--text);
       padding: calc(18px + env(safe-area-inset-top)) 18px calc(108px + env(safe-area-inset-bottom));
       max-width: 520px;
       margin-inline: auto;
       overflow-x: hidden;
+    }
+
+    /* GPU-composited ambient Liquid Glass backdrop (prevents 120Hz scroll repaints) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(168, 192, 173, 0.34) 0%, transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(218, 210, 193, 0.45) 0%, transparent 46%),
+        radial-gradient(circle at 50% 85%, rgba(168, 192, 173, 0.25) 0%, transparent 50%);
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+      backface-visibility: hidden;
     }
 
     /* Liquid Glass Utility */
@@ -950,6 +967,85 @@
       font-weight: 700;
       font-size: 13px;
     }
+
+    /* =========================================================
+       FINORA 120Hz / 8.33ms FRAME-BUDGET GPU COMPOSITING
+       ========================================================= */
+    button, input {
+      touch-action: manipulation;
+    }
+
+    .floating-dock-wrap {
+      will-change: transform;
+    }
+
+    .floating-dock,
+    .glass-dropdown-menu,
+    .sheet {
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform, opacity;
+    }
+
+    .modal-backdrop {
+      will-change: opacity;
+      backface-visibility: hidden;
+    }
+
+    .sheet {
+      transform: translate3d(0, 100%, 0);
+    }
+
+    .modal-backdrop.open .sheet {
+      transform: translate3d(0, 0, 0);
+    }
+
+    .glass-dropdown-menu {
+      transform: scale3d(0.92, 0.92, 1) translate3d(0, -8px, 0);
+    }
+
+    .glass-dropdown-menu.open {
+      transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+    }
+
+    .hero-card,
+    .wallet-card,
+    .tx-card {
+      contain: layout style paint;
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+
+    .dock-item,
+    .seg-btn {
+      transition-property: transform, background-color, color, opacity;
+    }
+
+    .json-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 18px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.4;
+      resize: vertical;
+      min-height: 92px;
+      outline: none;
+      margin-top: 12px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .json-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(45, 66, 50, 0.12);
+    }
   </style>
 </head>
 <body onclick="closeAllDropdowns(event)">
@@ -1294,27 +1390,35 @@
         </div>
         <div class="status-row">
           <span style="color:var(--muted);">Offline Service Worker</span>
-          <span class="status-badge" id="swStatusBadge">Cached (v3)</span>
+          <span class="status-badge" id="swStatusBadge">Cached (v4)</span>
         </div>
       </div>
 
       <div class="settings-card">
         <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Data Backup &amp; Restore</div>
         <div style="font-size:13px; color:var(--muted);">
-          Export all wallets and records as a JSON file, or restore from a previous backup.
+          Copy your backup JSON text or export a file, then paste JSON text below anytime to restore.
         </div>
         <div class="backup-btns">
-          <button type="button" class="spring-tap" onclick="exportFinoraBackup()" style="background:#2D4232; color:#FFFFFF; border:none;">
-            Export JSON
-          </button>
-          <button type="button" class="spring-tap" onclick="document.getElementById('finoraImportFile').click()" style="background:#FFFFFF; color:#2D4232; border:1px solid #2D4232;">
-            Import JSON
-          </button>
-          <button type="button" class="spring-tap" onclick="copyFinoraBackup()" style="background:rgba(255,255,255,0.7); color:#1B231D; border:1px solid rgba(45,66,50,0.16);">
+          <button type="button" class="spring-tap" onclick="copyFinoraBackup()" style="background:#2D4232; color:#FFFFFF; border:none;">
             Copy JSON
           </button>
+          <button type="button" class="spring-tap" onclick="exportFinoraBackup()" style="background:rgba(255,255,255,0.75); color:#1B231D; border:1px solid rgba(45,66,50,0.16);">
+            Export File
+          </button>
         </div>
-        <input type="file" id="finoraImportFile" accept=".json,application/json" style="display:none;" onchange="importFinoraBackup(event)" />
+
+        <textarea id="finoraPasteJson" class="json-textarea" placeholder='Paste your copied Finora JSON text here to restore...'></textarea>
+
+        <div class="backup-btns" style="margin-top:8px;">
+          <button type="button" class="spring-tap" onclick="importPastedJson()" style="background:#2D4232; color:#FFFFFF; border:none;">
+            Restore Pasted JSON
+          </button>
+          <button type="button" class="spring-tap" onclick="document.getElementById('finoraImportFile').click()" style="background:#FFFFFF; color:#2D4232; border:1px solid #2D4232;">
+            Import File
+          </button>
+        </div>
+        <input type="file" id="finoraImportFile" accept=".json,.txt,application/json,text/plain" style="display:none;" onchange="importFinoraBackup(event)" />
       </div>
     </div>
   </div>
@@ -1358,19 +1462,33 @@
 
     function getTransactions() {
       try {
-        const txs = JSON.parse(localStorage.getItem(TX_KEY));
-        if (Array.isArray(txs)) return txs;
-        // Migrate older log entries if present
-        const oldLogs = JSON.parse(localStorage.getItem(LOG_KEY)) || [];
-        return oldLogs.map((l, idx) => ({
-          id: 'legacy_' + idx,
-          type: 'transfer',
-          title: l.message,
-          category: 'Log',
-          walletLabel: '',
-          amount: 0,
-          date: l.time
-        }));
+        const rawTxs = JSON.parse(localStorage.getItem(TX_KEY));
+        const txs = Array.isArray(rawTxs) ? rawTxs : [];
+        const migratedFlag = localStorage.getItem('finora_v1_logs_migrated');
+
+        if (!migratedFlag) {
+          const oldLogs = JSON.parse(localStorage.getItem(LOG_KEY)) || [];
+          if (Array.isArray(oldLogs) && oldLogs.length > 0) {
+            const existingIds = new Set(txs.map((t) => t.id));
+            const converted = oldLogs
+              .map((l, idx) => ({
+                id: 'legacy_' + idx + '_' + (l.time || ''),
+                type: 'transfer',
+                title: l.message || 'Activity',
+                category: 'Log',
+                walletLabel: '',
+                amount: 0,
+                date: l.time || ''
+              }))
+              .filter((item) => !existingIds.has(item.id));
+            const merged = [...txs, ...converted].slice(0, 80);
+            localStorage.setItem(TX_KEY, JSON.stringify(merged));
+            localStorage.setItem('finora_v1_logs_migrated', '1');
+            return merged;
+          }
+          localStorage.setItem('finora_v1_logs_migrated', '1');
+        }
+        return txs;
       } catch {
         return [];
       }
@@ -2023,6 +2141,53 @@
       }
     }
 
+    function restoreFromJsonText(rawText) {
+      const trimmed = String(rawText || '').trim();
+      if (!trimmed) {
+        alert('Please paste your Finora backup JSON text first.');
+        return false;
+      }
+
+      let parsed;
+      try {
+        parsed = JSON.parse(trimmed);
+      } catch (firstErr) {
+        // Fallback: normalize curly quotes if pasted from iOS Notes or Messenger
+        const normalized = trimmed
+          .replace(/[\u201C\u201D]/g, '"')
+          .replace(/[\u2018\u2019]/g, "'");
+        parsed = JSON.parse(normalized);
+      }
+
+      if (!parsed || parsed.app !== 'Finora' || !parsed.data || typeof parsed.data !== 'object') {
+        alert('Invalid backup JSON. Make sure you pasted the full Finora backup text.');
+        return false;
+      }
+
+      const confirmed = confirm(
+        `Restore backup from ${parsed.exportedAt ? parsed.exportedAt.slice(0, 10) : 'JSON'}? This will replace your current records.`
+      );
+      if (!confirmed) return false;
+
+      localStorage.clear();
+      Object.entries(parsed.data).forEach(([key, value]) => {
+        localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
+      });
+
+      alert('Backup restored successfully!');
+      location.reload();
+      return true;
+    }
+
+    function importPastedJson() {
+      try {
+        const text = document.getElementById('finoraPasteJson').value;
+        restoreFromJsonText(text);
+      } catch (err) {
+        alert('Invalid JSON format: ' + err.message);
+      }
+    }
+
     function importFinoraBackup(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -2030,24 +2195,7 @@
       const reader = new FileReader();
       reader.onload = function (e) {
         try {
-          const parsed = JSON.parse(e.target.result);
-          if (!parsed || parsed.app !== 'Finora' || typeof parsed.data !== 'object') {
-            alert('Invalid backup file. Please select a valid Finora JSON backup.');
-            return;
-          }
-
-          const confirmed = confirm(
-            `Restore backup from ${parsed.exportedAt ? parsed.exportedAt.slice(0, 10) : 'file'}? This will replace your current records.`
-          );
-          if (!confirmed) return;
-
-          localStorage.clear();
-          Object.entries(parsed.data).forEach(([key, value]) => {
-            localStorage.setItem(key, value);
-          });
-
-          alert('Backup restored successfully!');
-          location.reload();
+          restoreFromJsonText(e.target.result);
         } catch (err) {
           alert('Could not read JSON file: ' + err.message);
         } finally {
