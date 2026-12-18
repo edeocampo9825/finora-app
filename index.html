@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Finora</title>
+
+  <!-- iOS Home Screen Icon & Full-Screen PWA Settings -->
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Finora" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#F5F2EB" />
+
+  <style>
+    :root {
+      --bg: #F5F2EB;
+      --glass: rgba(255, 255, 255, 0.56);
+      --glass-strong: rgba(250, 248, 243, 0.82);
+      --glass-popover: rgba(252, 250, 246, 0.90);
+      --glass-rim: rgba(255, 255, 255, 0.85);
+      --glass-border: rgba(45, 66, 50, 0.11);
+      --primary: #2D4232;
+      --primary-deep: #1F3023;
+      --sage: #587860;
+      --sage-soft: rgba(45, 66, 50, 0.10);
+      --text: #1B231D;
+      --muted: #646E66;
+      --danger: #B23B3B;
+      --danger-soft: rgba(178, 59, 59, 0.10);
+      --white: #FFFFFF;
+      --spring: cubic-bezier(0.32, 0.72, 0, 1);
+      --spring-bounce: cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(168, 192, 173, 0.34) 0%, transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(218, 210, 193, 0.45) 0%, transparent 46%),
+        radial-gradient(circle at 50% 85%, rgba(168, 192, 173, 0.25) 0%, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text);
+      padding: calc(18px + env(safe-area-inset-top)) 18px calc(108px + env(safe-area-inset-bottom));
+      max-width: 520px;
+      margin-inline: auto;
+      overflow-x: hidden;
+    }
+
+    /* Liquid Glass Utility */
+    .liquid-glass {
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 1px var(--glass-rim),
+        0 8px 24px rgba(31, 48, 35, 0.06);
+    }
+
+    /* Tactile Spring Press */
+    .spring-tap {
+      transition: transform 0.28s var(--spring-bounce), background-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .spring-tap:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(72, 168, 104, 0.45);
+      }
+      50% {
+        transform: scale(1.12);
+        box-shadow: 0 0 0 7px rgba(72, 168, 104, 0);
+      }
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      animation: fadeSlideUp 0.45s var(--spring) both;
+    }
+
+    .greeting {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin: 0 0 3px;
+    }
+
+    .date-sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .glass-icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+    }
+
+    /* Hero Liquid Glass Balance Card */
+    .hero-card {
+      position: relative;
+      border-radius: 28px;
+      padding: 22px;
+      margin-bottom: 22px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(235, 231, 221, 0.58) 100%);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        0 14px 32px rgba(34, 51, 38, 0.08);
+      animation: fadeSlideUp 0.5s var(--spring) 0.05s both;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .hero-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #3D995C;
+      animation: pulseDot 2.4s infinite ease-in-out;
+    }
+
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wallet-count-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(45, 66, 50, 0.08);
+      color: var(--primary);
+    }
+
+    .eye-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(45, 66, 50, 0.1);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-balance {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.9px;
+      color: var(--primary-deep);
+      margin: 2px 0 16px;
+    }
+
+    .hero-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(45, 66, 50, 0.09);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 18px;
+    }
+
+    .hero-stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .hero-stat-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Section Header */
+    .section-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px 0 12px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin: 0;
+    }
+
+    .btn-pill {
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--text);
+      box-shadow: inset 0 1px 0 var(--glass-rim);
+    }
+
+    .btn-pill.primary {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(45, 66, 50, 0.22);
+    }
+
+    /* Wallet Capsules */
+    .wallet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .wallet-card {
+      border-radius: 24px;
+      padding: 15px 17px;
+      transition: transform 0.32s var(--spring), box-shadow 0.32s var(--spring);
+      animation: fadeSlideUp 0.45s var(--spring) both;
+    }
+
+    .wallet-card-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .wallet-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .provider-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--white);
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .wallet-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wallet-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .wallet-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .wallet-bal {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .wallet-chevron {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Expandable Elastic Drawer Inside Wallet Card */
+    .wallet-details {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.36s var(--spring), opacity 0.25s ease, margin-top 0.3s var(--spring), padding-top 0.3s var(--spring);
+    }
+
+    .wallet-card.expanded .wallet-details {
+      max-height: 180px;
+      opacity: 1;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(45, 66, 50, 0.09);
+    }
+
+    .detail-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .info-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(45, 66, 50, 0.08);
+      color: var(--text);
+    }
+
+    .wallet-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .mini-pill {
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--text);
+    }
+
+    .mini-pill.del {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(178, 59, 59, 0.18);
+    }
+
+    /* Recent Activity Filter Chips */
+    .filter-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .filter-chip.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    .tx-card {
+      border-radius: 22px;
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      animation: fadeSlideUp 0.38s var(--spring) both;
+    }
+
+    .tx-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 2px;
+    }
+
+    .tx-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .tx-amt {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tx-amt.expense { color: var(--danger); }
+    .tx-amt.income { color: #2B7A4B; }
+    .tx-amt.transfer { color: var(--primary); }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 18px;
+      border-radius: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* Instagram-Style Detached Floating Pill Dock (iOS 27 Liquid Glass) */
+    .floating-dock-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      padding-inline: 18px;
+      z-index: 80;
+      pointer-events: none;
+    }
+
+    .floating-dock {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+      max-width: 390px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(252, 250, 245, 0.76);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        0 14px 34px rgba(23, 35, 26, 0.16);
+    }
+
+    .dock-item {
+      flex: 1;
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      transition: all 0.28s var(--spring-bounce);
+    }
+
+    .dock-item.active {
+      background: rgba(45, 66, 50, 0.11);
+      color: var(--primary);
+    }
+
+    .dock-add-btn {
+      width: 48px;
+      height: 44px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(145deg, #2F4635 0%, #1F3023 100%);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
+        0 6px 16px rgba(31, 48, 35, 0.28);
+      flex-shrink: 0;
+    }
+
+    /* Bottom Sheet Modals with Backdrop Blur */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 25, 20, 0.34);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet {
+      background: rgba(247, 244, 237, 0.92);
+      backdrop-filter: blur(30px) saturate(180%);
+      -webkit-backdrop-filter: blur(30px) saturate(180%);
+      border-top: 1px solid rgba(255, 255, 255, 0.92);
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 32px 32px 0 0;
+      padding: 12px 20px calc(28px + env(safe-area-inset-bottom));
+      box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.16);
+      transform: translateY(100%);
+      transition: transform 0.38s var(--spring);
+    }
+
+    .modal-backdrop.open .sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 5px;
+      background: rgba(45, 66, 50, 0.22);
+      border-radius: 999px;
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .sheet-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin: 0;
+    }
+
+    .close-pill {
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Pill Segmented Control (Expense / Income) */
+    .segmented-pill {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(45, 66, 50, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      margin-bottom: 16px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: all 0.28s var(--spring-bounce);
+    }
+
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(45, 66, 50, 0.22);
+    }
+
+    /* Pill Form Controls */
+    .field {
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      padding-left: 6px;
+      text-transform: uppercase;
+    }
+
+    .pill-input {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pill-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(45, 66, 50, 0.12);
+    }
+
+    /* Category Capsule Grid */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .cat-pill {
+      border-radius: 999px;
+      padding: 9px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.66);
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cat-pill.active {
+      background: rgba(45, 66, 50, 0.14);
+      border-color: var(--primary);
+      color: var(--primary-deep);
+      font-weight: 700;
+    }
+
+    /* Anchored iOS 27 Liquid Glass Pill Dropdown (Replaces Awkward Center Popup) */
+    .glass-select-wrap {
+      position: relative;
+    }
+
+    .glass-select-trigger {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(45, 66, 50, 0.16);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(242, 239, 232, 0.78) 100%);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        0 4px 12px rgba(31, 48, 35, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .trigger-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .trigger-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .glass-dropdown-menu {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 8px);
+      z-index: 50;
+      padding: 8px;
+      border-radius: 26px;
+      background: var(--glass-popover);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 1),
+        0 18px 38px rgba(23, 35, 26, 0.18);
+      transform-origin: top center;
+      opacity: 0;
+      transform: scale(0.92) translateY(-8px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.32s var(--spring-bounce);
+      max-height: 230px;
+      overflow-y: auto;
+    }
+
+    .glass-dropdown-menu.open {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+
+    .dropdown-option {
+      width: 100%;
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+      text-align: left;
+    }
+
+    .dropdown-option:last-child {
+      margin-bottom: 0;
+    }
+
+    .dropdown-option.selected {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(45, 66, 50, 0.22);
+    }
+
+    .dropdown-option.add-new {
+      color: var(--primary);
+      border-top: 1px solid rgba(45, 66, 50, 0.08);
+      border-radius: 16px;
+      margin-top: 4px;
+      padding-top: 11px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Interest Card inside Add Wallet */
+    .interest-box {
+      border-radius: 24px;
+      padding: 16px;
+      margin: 14px 0 18px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toggle-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 2px;
+    }
+
+    .toggle-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Springy iOS Switch */
+    .switch {
+      position: relative;
+      width: 52px;
+      height: 31px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: rgba(45, 66, 50, 0.18);
+      border-radius: 999px;
+      transition: 0.28s var(--spring);
+      cursor: pointer;
+    }
+    .slider:before {
+      content: "";
+      position: absolute;
+      height: 25px;
+      width: 25px;
+      left: 3px;
+      top: 3px;
+      background: var(--white);
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      transition: 0.32s var(--spring-bounce);
+    }
+    .switch input:checked + .slider {
+      background: var(--primary);
+    }
+    .switch input:checked + .slider:before {
+      transform: translateX(21px);
+    }
+
+    .preview-pill {
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      background: rgba(45, 66, 50, 0.08);
+      color: var(--primary-deep);
+      margin-top: 12px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(145deg, #2F4635 0%, #1F3023 100%);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.3),
+        0 10px 22px rgba(31, 48, 35, 0.24);
+    }
+
+    /* Settings Glass Cards */
+    .settings-card {
+      border-radius: 24px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding: 6px 0;
+    }
+
+    .status-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(61, 153, 92, 0.14);
+      color: #266E3E;
+    }
+
+    .backup-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .backup-btns button {
+      flex: 1;
+      min-width: 105px;
+      border-radius: 999px;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body onclick="closeAllDropdowns(event)">
+
+  <!-- Header -->
+  <header class="header">
+    <div>
+      <h1 class="greeting" id="greetingText">Good afternoon, Ethan</h1>
+      <p class="date-sub" id="dateText"></p>
+    </div>
+    <div class="header-actions">
+      <button class="glass-icon-btn liquid-glass spring-tap" title="Add Wallet" onclick="openWalletModal()">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+          <path d="M16 12h.01"></path>
+        </svg>
+      </button>
+      <button class="glass-icon-btn liquid-glass spring-tap" title="Settings & Backup" onclick="openModal('settingsModal')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Liquid Glass Hero Card -->
+  <section class="hero-card">
+    <div class="hero-top">
+      <div class="hero-label-wrap">
+        <span class="pulse-dot"></span>
+        <span>Available Balance</span>
+      </div>
+      <div class="hero-badges">
+        <span class="wallet-count-pill" id="walletCountLabel">0 wallets</span>
+        <button class="eye-btn spring-tap" title="Hide or Show Balance" onclick="toggleHideBalance()">
+          <svg id="eyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-balance" id="combinedBalance">₱0.00</div>
+
+    <div class="hero-bottom-row">
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-label">Est. Net Daily</div>
+          <div class="hero-stat-val" id="totalDailyInterest">+₱0.00 / day</div>
+        </div>
+        <div>
+          <div class="hero-stat-label">Est. Net Yearly</div>
+          <div class="hero-stat-val" id="totalYearlyInterest">+₱0.00 / yr</div>
+        </div>
+      </div>
+      <!-- Subtle Compounding Sparkline -->
+      <svg width="64" height="28" viewBox="0 0 64 28" fill="none">
+        <path d="M2 24 C14 22, 20 14, 30 16 C40 18, 48 6, 62 4" stroke="#3D995C" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Virtual Wallets Section -->
+  <div class="section-row">
+    <h2 class="section-title">Virtual Wallets</h2>
+    <button class="btn-pill primary spring-tap" onclick="openWalletModal()">+ Wallet</button>
+  </div>
+
+  <div class="wallet-list" id="walletList"></div>
+
+  <!-- Recent Activity Section -->
+  <div class="section-row" style="margin-top: 24px;">
+    <h2 class="section-title">Recent Activity</h2>
+  </div>
+
+  <div class="filter-row" id="activityFilters">
+    <button class="filter-chip active spring-tap" onclick="setActivityFilter('all', this)">All</button>
+    <button class="filter-chip spring-tap" onclick="setActivityFilter('expense', this)">Expenses</button>
+    <button class="filter-chip spring-tap" onclick="setActivityFilter('income', this)">Income</button>
+    <button class="filter-chip spring-tap" onclick="setActivityFilter('transfer', this)">Transfers</button>
+  </div>
+
+  <div class="wallet-list" id="activityList"></div>
+
+  <!-- Instagram-Style Detached Floating Pill Navigation Dock -->
+  <nav class="floating-dock-wrap" aria-label="Main Navigation">
+    <div class="floating-dock">
+      <button class="dock-item active spring-tap" id="dockHome" onclick="navHome()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button class="dock-item spring-tap" id="dockTransfer" onclick="openTransferModal()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <path d="M7 10l5-5 5 5"></path>
+          <path d="M17 14l-5 5-5-5"></path>
+        </svg>
+        <span>Transfer</span>
+      </button>
+
+      <button class="dock-add-btn spring-tap" title="Add Transaction" onclick="openTransactionModal()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+
+      <button class="dock-item spring-tap" id="dockActivity" onclick="scrollToActivity()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+        <span>Activity</span>
+      </button>
+
+      <button class="dock-item spring-tap" id="dockSettings" onclick="openModal('settingsModal')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ADD TRANSACTION MODAL (With Redesigned Anchored Liquid Glass Pill Selector!) -->
+  <div class="modal-backdrop" id="transactionModal" onclick="backdropClose(event, 'transactionModal')">
+    <div class="sheet" onclick="closeAllDropdowns(event)">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">Add Transaction</h3>
+        <button class="close-pill spring-tap" onclick="closeModal('transactionModal')">Close</button>
+      </div>
+
+      <!-- Expense / Income Segmented Pill -->
+      <div class="segmented-pill">
+        <button type="button" class="seg-btn active" id="segExpense" onclick="setTxType('expense')">Expense</button>
+        <button type="button" class="seg-btn" id="segIncome" onclick="setTxType('income')">Income</button>
+      </div>
+
+      <div class="field">
+        <label for="txAmount">Amount (₱)</label>
+        <input type="number" step="0.01" id="txAmount" class="pill-input" placeholder="0.00" />
+      </div>
+
+      <div class="field">
+        <label>Category</label>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Anchored iOS 27 Liquid Glass Pill Wallet Selector -->
+        <div class="field">
+          <label>Wallet / Method</label>
+          <div class="glass-select-wrap" onclick="event.stopPropagation()">
+            <button type="button" class="glass-select-trigger spring-tap" id="txWalletTrigger" onclick="toggleGlassDropdown('txWalletMenu')">
+              <span class="trigger-left">
+                <span class="trigger-dot" id="txWalletDot" style="background:#2D4232;"></span>
+                <span class="trigger-text" id="txWalletLabel">Select Wallet</span>
+              </span>
+              <span style="font-size:11px; opacity:0.7;">▾</span>
+            </button>
+            <div class="glass-dropdown-menu" id="txWalletMenu"></div>
+          </div>
+          <input type="hidden" id="txSelectedWalletId" />
+        </div>
+
+        <div class="field">
+          <label for="txDate">Date</label>
+          <input type="date" id="txDate" class="pill-input" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="txNote">Notes (Optional)</label>
+        <input type="text" id="txNote" class="pill-input" placeholder="Add a short note..." />
+      </div>
+
+      <button class="btn-submit spring-tap" onclick="saveTransaction()">Save Transaction</button>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT VIRTUAL WALLET MODAL -->
+  <div class="modal-backdrop" id="walletModal" onclick="backdropClose(event, 'walletModal')">
+    <div class="sheet" onclick="closeAllDropdowns(event)">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="walletModalTitle">Add Virtual Wallet</h3>
+        <button class="close-pill spring-tap" onclick="closeModal('walletModal')">Close</button>
+      </div>
+
+      <input type="hidden" id="editWalletId" />
+
+      <!-- Liquid Glass Provider Pill Selector -->
+      <div class="field">
+        <label>Provider</label>
+        <div class="glass-select-wrap" onclick="event.stopPropagation()">
+          <button type="button" class="glass-select-trigger spring-tap" onclick="toggleGlassDropdown('providerMenu')">
+            <span class="trigger-left">
+              <span class="trigger-dot" id="providerDot" style="background:#E86A24;"></span>
+              <span class="trigger-text" id="providerTriggerText">MariBank</span>
+            </span>
+            <span style="font-size:11px; opacity:0.7;">▾</span>
+          </button>
+          <div class="glass-dropdown-menu" id="providerMenu"></div>
+        </div>
+        <input type="hidden" id="providerSelect" value="MariBank" />
+      </div>
+
+      <div class="field">
+        <label for="walletLabel">Wallet Label</label>
+        <input type="text" id="walletLabel" class="pill-input" placeholder="e.g. MariBank Savings" />
+      </div>
+
+      <div class="field">
+        <label for="recordedBalance">Recorded Balance (₱)</label>
+        <input type="number" step="0.01" id="recordedBalance" class="pill-input" placeholder="0.00" oninput="updateLivePreview()" />
+      </div>
+
+      <div class="interest-box">
+        <div class="toggle-row">
+          <div>
+            <p class="toggle-title">Enable Interest Tracking</p>
+            <p class="toggle-sub">Calculate daily &amp; yearly net projections</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="interestEnabled" checked onchange="toggleInterestFields()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div id="interestFields" style="margin-top:14px;">
+          <div class="grid-2">
+            <div class="field">
+              <label for="annualRate">Annual Rate (%)</label>
+              <input type="number" step="0.01" id="annualRate" class="pill-input" value="3.75" oninput="updateLivePreview()" />
+            </div>
+            <div class="field">
+              <label for="withholdingTax">Withholding Tax (%)</label>
+              <input type="number" step="0.01" id="withholdingTax" class="pill-input" value="20" oninput="updateLivePreview()" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field" style="margin-bottom:0;">
+              <label for="eligibleCap">Eligible Cap (0 = None)</label>
+              <input type="number" step="1" id="eligibleCap" class="pill-input" value="1000000" oninput="updateLivePreview()" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Crediting Schedule</label>
+              <div class="glass-select-wrap" onclick="event.stopPropagation()">
+                <button type="button" class="glass-select-trigger spring-tap" onclick="toggleGlassDropdown('scheduleMenu')">
+                  <span class="trigger-text" id="scheduleTriggerText">Daily</span>
+                  <span style="font-size:11px; opacity:0.7;">▾</span>
+                </button>
+                <div class="glass-dropdown-menu" id="scheduleMenu"></div>
+              </div>
+              <input type="hidden" id="creditingSchedule" value="Daily" />
+            </div>
+          </div>
+
+          <div class="preview-pill" id="liveProjectionPreview">
+            Net Daily: +₱0.00 • Net Yearly: +₱0.00
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-submit spring-tap" onclick="saveWallet()">Save Wallet</button>
+    </div>
+  </div>
+
+  <!-- TRANSFER MODAL -->
+  <div class="modal-backdrop" id="transferModal" onclick="backdropClose(event, 'transferModal')">
+    <div class="sheet" onclick="closeAllDropdowns(event)">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">Transfer Between Wallets</h3>
+        <button class="close-pill spring-tap" onclick="closeModal('transferModal')">Close</button>
+      </div>
+
+      <div class="field">
+        <label>From Wallet</label>
+        <div class="glass-select-wrap" onclick="event.stopPropagation()">
+          <button type="button" class="glass-select-trigger spring-tap" onclick="toggleGlassDropdown('fromWalletMenu')">
+            <span class="trigger-left">
+              <span class="trigger-dot" id="fromWalletDot" style="background:#2D4232;"></span>
+              <span class="trigger-text" id="fromWalletLabel">Select Source</span>
+            </span>
+            <span style="font-size:11px; opacity:0.7;">▾</span>
+          </button>
+          <div class="glass-dropdown-menu" id="fromWalletMenu"></div>
+        </div>
+        <input type="hidden" id="fromWalletId" />
+      </div>
+
+      <div class="field">
+        <label>To Wallet</label>
+        <div class="glass-select-wrap" onclick="event.stopPropagation()">
+          <button type="button" class="glass-select-trigger spring-tap" onclick="toggleGlassDropdown('toWalletMenu')">
+            <span class="trigger-left">
+              <span class="trigger-dot" id="toWalletDot" style="background:#2D4232;"></span>
+              <span class="trigger-text" id="toWalletLabel">Select Destination</span>
+            </span>
+            <span style="font-size:11px; opacity:0.7;">▾</span>
+          </button>
+          <div class="glass-dropdown-menu" id="toWalletMenu"></div>
+        </div>
+        <input type="hidden" id="toWalletId" />
+      </div>
+
+      <div class="field">
+        <label for="transferAmount">Amount (₱)</label>
+        <input type="number" step="0.01" id="transferAmount" class="pill-input" placeholder="0.00" />
+      </div>
+
+      <button class="btn-submit spring-tap" onclick="executeTransfer()">Confirm Transfer</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS & JSON BACKUP MODAL -->
+  <div class="modal-backdrop" id="settingsModal" onclick="backdropClose(event, 'settingsModal')">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">Settings</h3>
+        <button class="close-pill spring-tap" onclick="closeModal('settingsModal')">Close</button>
+      </div>
+
+      <div class="field">
+        <label for="userNameInput">Display Name</label>
+        <input type="text" id="userNameInput" class="pill-input" placeholder="Ethan" onchange="saveUserName()" />
+      </div>
+
+      <div class="settings-card">
+        <div style="font-weight:700; font-size:15px; margin-bottom:6px;">App &amp; Offline Status</div>
+        <div class="status-row">
+          <span style="color:var(--muted);">Home Screen App Icon</span>
+          <span class="status-badge">Active (icon.png)</span>
+        </div>
+        <div class="status-row">
+          <span style="color:var(--muted);">Offline Service Worker</span>
+          <span class="status-badge" id="swStatusBadge">Cached (v3)</span>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Data Backup &amp; Restore</div>
+        <div style="font-size:13px; color:var(--muted);">
+          Export all wallets and records as a JSON file, or restore from a previous backup.
+        </div>
+        <div class="backup-btns">
+          <button type="button" class="spring-tap" onclick="exportFinoraBackup()" style="background:#2D4232; color:#FFFFFF; border:none;">
+            Export JSON
+          </button>
+          <button type="button" class="spring-tap" onclick="document.getElementById('finoraImportFile').click()" style="background:#FFFFFF; color:#2D4232; border:1px solid #2D4232;">
+            Import JSON
+          </button>
+          <button type="button" class="spring-tap" onclick="copyFinoraBackup()" style="background:rgba(255,255,255,0.7); color:#1B231D; border:1px solid rgba(45,66,50,0.16);">
+            Copy JSON
+          </button>
+        </div>
+        <input type="file" id="finoraImportFile" accept=".json,application/json" style="display:none;" onchange="importFinoraBackup(event)" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'finora_wallets_v1';
+    const TX_KEY = 'finora_transactions_v1';
+    const LOG_KEY = 'finora_activity_v1';
+    const NAME_KEY = 'finora_username_v1';
+
+    const PRESETS = {
+      'MariBank': { rate: 3.75, tax: 20, cap: 1000000, schedule: 'Daily', enabled: true, color: '#E86A24', short: 'M' },
+      'Maya': { rate: 3.50, tax: 20, cap: 100000, schedule: 'Daily', enabled: true, color: '#1F2922', short: 'MY' },
+      'GoTyme': { rate: 3.50, tax: 20, cap: 0, schedule: 'Monthly', enabled: true, color: '#00A39B', short: 'GT' },
+      'CIMB': { rate: 3.50, tax: 20, cap: 0, schedule: 'Monthly', enabled: true, color: '#C81E2B', short: 'CB' },
+      'Pag-IBIG MP2': { rate: 7.00, tax: 0, cap: 0, schedule: 'Yearly', enabled: true, color: '#1E56A0', short: 'P2' },
+      'GCash': { rate: 0, tax: 20, cap: 0, schedule: 'Monthly', enabled: false, color: '#007DFE', short: 'G' },
+      'Cash on Hand': { rate: 0, tax: 0, cap: 0, schedule: 'Monthly', enabled: false, color: '#4A6B53', short: '₱' },
+      'Traditional Bank': { rate: 0.25, tax: 20, cap: 0, schedule: 'Quarterly', enabled: true, color: '#5A626A', short: 'TB' }
+    };
+
+    const CATEGORIES = ['Food', 'Transportation', 'School', 'Shopping', 'Entertainment', 'Bills', 'Health', 'Others'];
+    const SCHEDULES = ['Daily', 'Monthly', 'Quarterly', 'Yearly'];
+
+    let hideBalance = false;
+    let currentTxType = 'expense';
+    let selectedCategory = 'Food';
+    let activityFilter = 'all';
+
+    function getWallets() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function setWallets(wallets) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(wallets));
+    }
+
+    function getTransactions() {
+      try {
+        const txs = JSON.parse(localStorage.getItem(TX_KEY));
+        if (Array.isArray(txs)) return txs;
+        // Migrate older log entries if present
+        const oldLogs = JSON.parse(localStorage.getItem(LOG_KEY)) || [];
+        return oldLogs.map((l, idx) => ({
+          id: 'legacy_' + idx,
+          type: 'transfer',
+          title: l.message,
+          category: 'Log',
+          walletLabel: '',
+          amount: 0,
+          date: l.time
+        }));
+      } catch {
+        return [];
+      }
+    }
+
+    function addTransactionRecord(tx) {
+      const list = getTransactions();
+      list.unshift(tx);
+      localStorage.setItem(TX_KEY, JSON.stringify(list.slice(0, 80)));
+    }
+
+    function formatPHP(amount) {
+      if (hideBalance) return '₱••••••';
+      return '₱' + Number(amount || 0).toLocaleString('en-PH', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatPHPAlways(amount) {
+      return '₱' + Number(amount || 0).toLocaleString('en-PH', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function calculateNetInterest(wallet) {
+      if (!wallet.interestEnabled || !wallet.annualRate || wallet.balance <= 0) {
+        return { daily: 0, yearly: 0 };
+      }
+      const cap = Number(wallet.eligibleCap) || 0;
+      const eligibleBalance = cap > 0 ? Math.min(wallet.balance, cap) : wallet.balance;
+      const grossYearly = eligibleBalance * (Number(wallet.annualRate) / 100);
+      const netMultiplier = 1 - ((Number(wallet.withholdingTax) || 0) / 100);
+      const netYearly = grossYearly * netMultiplier;
+      const netDaily = netYearly / 365;
+      return { daily: netDaily, yearly: netYearly };
+    }
+
+    function toggleHideBalance() {
+      hideBalance = !hideBalance;
+      renderApp();
+    }
+
+    function updateHeader() {
+      const now = new Date();
+      const hour = now.getHours();
+      const period = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+      const userName = localStorage.getItem(NAME_KEY) || 'Ethan';
+      document.getElementById('greetingText').textContent = `${period}, ${userName}`;
+      document.getElementById('userNameInput').value = userName;
+      document.getElementById('dateText').textContent = now.toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
+
+    function saveUserName() {
+      const val = document.getElementById('userNameInput').value.trim() || 'Ethan';
+      localStorage.setItem(NAME_KEY, val);
+      updateHeader();
+    }
+
+    function renderApp() {
+      updateHeader();
+      const wallets = getWallets();
+      const listEl = document.getElementById('walletList');
+
+      let totalBalance = 0;
+      let totalDaily = 0;
+      let totalYearly = 0;
+
+      wallets.forEach((w) => {
+        totalBalance += Number(w.balance) || 0;
+        const interest = calculateNetInterest(w);
+        totalDaily += interest.daily;
+        totalYearly += interest.yearly;
+      });
+
+      document.getElementById('combinedBalance').textContent = formatPHP(totalBalance);
+      document.getElementById('walletCountLabel').textContent = `${wallets.length} ${wallets.length === 1 ? 'wallet' : 'wallets'}`;
+      document.getElementById('totalDailyInterest').textContent = `+${formatPHP(totalDaily)} / day`;
+      document.getElementById('totalYearlyInterest').textContent = `+${formatPHP(totalYearly)} / yr`;
+
+      if (wallets.length === 0) {
+        listEl.innerHTML = `<div class="empty-state liquid-glass">No virtual wallets yet. Tap <strong>+ Wallet</strong> to add MariBank, Maya, Cash on Hand, or savings accounts.</div>`;
+      } else {
+        listEl.innerHTML = wallets.map((w, idx) => {
+          const preset = PRESETS[w.provider] || { color: '#2D4232', short: w.provider.slice(0, 2).toUpperCase() };
+          const interest = calculateNetInterest(w);
+          const subText = w.interestEnabled
+            ? `${w.annualRate}% p.a. • +${formatPHP(interest.daily)}/day`
+            : `${w.provider} • No interest`;
+
+          return `
+            <div class="wallet-card liquid-glass" id="card_${w.id}" style="animation-delay:${idx * 0.04}s;">
+              <div class="wallet-card-main" onclick="toggleWalletCard('${w.id}')">
+                <div class="wallet-left">
+                  <div class="provider-badge" style="background:${preset.color};">${escapeHtml(preset.short)}</div>
+                  <div style="min-width:0;">
+                    <div class="wallet-name">${escapeHtml(w.label)}</div>
+                    <div class="wallet-sub">${subText}</div>
+                  </div>
+                </div>
+                <div class="wallet-right">
+                  <div class="wallet-bal">${formatPHP(w.balance)}</div>
+                  <div class="wallet-chevron">Details ▾</div>
+                </div>
+              </div>
+
+              <div class="wallet-details">
+                <div class="detail-pills">
+                  <span class="info-chip">Provider: ${escapeHtml(w.provider)}</span>
+                  <span class="info-chip">Tax: ${w.withholdingTax || 0}%</span>
+                  <span class="info-chip">Schedule: ${escapeHtml(w.creditingSchedule || 'Monthly')}</span>
+                  <span class="info-chip">Yearly Net: +${formatPHP(interest.yearly)}</span>
+                </div>
+                <div class="wallet-actions">
+                  <button class="mini-pill spring-tap" onclick="openWalletModal('${w.id}')">Edit</button>
+                  <button class="mini-pill del spring-tap" onclick="deleteWallet('${w.id}')">Delete</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderActivity();
+    }
+
+    function toggleWalletCard(id) {
+      const card = document.getElementById('card_' + id);
+      if (card) card.classList.toggle('expanded');
+    }
+
+    function setActivityFilter(filter, btnEl) {
+      activityFilter = filter;
+      document.querySelectorAll('#activityFilters .filter-chip').forEach((el) => el.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderActivity();
+    }
+
+    function renderActivity() {
+      const txs = getTransactions().filter((t) => activityFilter === 'all' || t.type === activityFilter);
+      const el = document.getElementById('activityList');
+
+      if (txs.length === 0) {
+        el.innerHTML = `<div class="empty-state liquid-glass">No activity recorded here yet. Tap the center <strong>+</strong> button below to log an expense or income.</div>`;
+        return;
+      }
+
+      el.innerHTML = txs.map((t) => {
+        const sign = t.type === 'expense' ? '-' : t.type === 'income' ? '+' : '';
+        const amtText = t.amount > 0 ? `${sign}${formatPHP(t.amount)}` : '';
+        const subtitle = [t.category, t.walletLabel, t.date].filter(Boolean).join(' • ');
+        return `
+          <div class="tx-card liquid-glass">
+            <div style="min-width:0;">
+              <div class="tx-title">${escapeHtml(t.title)}</div>
+              <div class="tx-meta">${escapeHtml(subtitle)}</div>
+            </div>
+            ${amtText ? `<div class="tx-amt ${t.type}">${amtText}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* Navigation & Modals */
+    function setActiveDock(id) {
+      document.querySelectorAll('.dock-item').forEach((el) => el.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+    }
+
+    function navHome() {
+      setActiveDock('dockHome');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToActivity() {
+      setActiveDock('dockActivity');
+      const el = document.getElementById('activityFilters');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function openModal(id) {
+      closeAllDropdowns();
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      closeAllDropdowns();
+      document.getElementById(id).classList.remove('open');
+      setActiveDock('dockHome');
+    }
+
+    function backdropClose(event, id) {
+      if (event.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    /* Custom Anchored Liquid Glass Dropdown Helpers */
+    function toggleGlassDropdown(menuId) {
+      const target = document.getElementById(menuId);
+      const isOpen = target.classList.contains('open');
+      closeAllDropdowns();
+      if (!isOpen) target.classList.add('open');
+    }
+
+    function closeAllDropdowns() {
+      document.querySelectorAll('.glass-dropdown-menu').forEach((m) => m.classList.remove('open'));
+    }
+
+    /* Add Transaction Modal Logic */
+    function setTxType(type) {
+      currentTxType = type;
+      document.getElementById('segExpense').classList.toggle('active', type === 'expense');
+      document.getElementById('segIncome').classList.toggle('active', type === 'income');
+    }
+
+    function renderCategoryPills() {
+      const grid = document.getElementById('categoryGrid');
+      grid.innerHTML = CATEGORIES.map((cat) => `
+        <button type="button" class="cat-pill spring-tap ${cat === selectedCategory ? 'active' : ''}" onclick="selectCategory('${cat}')">
+          ${cat}
+        </button>
+      `).join('');
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategoryPills();
+    }
+
+    function populateTxWalletDropdown(selectedId) {
+      const wallets = getWallets();
+      const menu = document.getElementById('txWalletMenu');
+      if (wallets.length === 0) {
+        document.getElementById('txSelectedWalletId').value = '';
+        document.getElementById('txWalletLabel').textContent = 'No wallets yet';
+        menu.innerHTML = `
+          <button type="button" class="dropdown-option add-new" onclick="closeModal('transactionModal'); openWalletModal();">
+            + Add Your First Wallet
+          </button>
+        `;
+        return;
+      }
+
+      const activeId = selectedId && wallets.some((w) => w.id === selectedId) ? selectedId : wallets[0].id;
+      const activeWallet = wallets.find((w) => w.id === activeId);
+      const preset = PRESETS[activeWallet.provider] || { color: '#2D4232' };
+
+      document.getElementById('txSelectedWalletId').value = activeWallet.id;
+      document.getElementById('txWalletDot').style.background = preset.color;
+      document.getElementById('txWalletLabel').textContent = `${activeWallet.label} (${formatPHPAlways(activeWallet.balance)})`;
+
+      menu.innerHTML = wallets.map((w) => {
+        const isSel = w.id === activeWallet.id;
+        return `
+          <button type="button" class="dropdown-option ${isSel ? 'selected' : ''}" onclick="selectTxWallet('${w.id}')">
+            <span>${escapeHtml(w.label)} (${formatPHPAlways(w.balance)})</span>
+            <span>${isSel ? '✓' : ''}</span>
+          </button>
+        `;
+      }).join('') + `
+        <button type="button" class="dropdown-option add-new" onclick="closeModal('transactionModal'); openWalletModal();">
+          + Add Wallet
+        </button>
+      `;
+    }
+
+    function selectTxWallet(id) {
+      populateTxWalletDropdown(id);
+      closeAllDropdowns();
+    }
+
+    function openTransactionModal() {
+      setTxType('expense');
+      selectedCategory = 'Food';
+      renderCategoryPills();
+      populateTxWalletDropdown();
+      document.getElementById('txAmount').value = '';
+      document.getElementById('txNote').value = '';
+      document.getElementById('txDate').value = new Date().toISOString().slice(0, 10);
+      openModal('transactionModal');
+    }
+
+    function saveTransaction() {
+      const amount = parseFloat(document.getElementById('txAmount').value) || 0;
+      const walletId = document.getElementById('txSelectedWalletId').value;
+      const note = document.getElementById('txNote').value.trim();
+      const dateVal = document.getElementById('txDate').value || new Date().toISOString().slice(0, 10);
+
+      if (amount <= 0) {
+        alert('Please enter a valid amount.');
+        return;
+      }
+      if (!walletId) {
+        alert('Please add or select a wallet first.');
+        return;
+      }
+
+      const wallets = getWallets();
+      const wallet = wallets.find((w) => w.id === walletId);
+      if (!wallet) return;
+
+      if (currentTxType === 'expense') {
+        if (wallet.balance < amount) {
+          alert(`Insufficient balance in ${wallet.label}.`);
+          return;
+        }
+        wallet.balance = Number((wallet.balance - amount).toFixed(2));
+      } else {
+        wallet.balance = Number((wallet.balance + amount).toFixed(2));
+      }
+
+      setWallets(wallets);
+      addTransactionRecord({
+        id: 'tx_' + Date.now(),
+        type: currentTxType,
+        title: note || selectedCategory,
+        category: selectedCategory,
+        walletLabel: wallet.label,
+        amount,
+        date: dateVal
+      });
+
+      closeModal('transactionModal');
+      renderApp();
+    }
+
+    /* Add / Edit Wallet Logic */
+    function renderProviderDropdown(selectedProvider) {
+      const menu = document.getElementById('providerMenu');
+      const preset = PRESETS[selectedProvider] || { color: '#2D4232' };
+      document.getElementById('providerSelect').value = selectedProvider;
+      document.getElementById('providerDot').style.background = preset.color;
+      document.getElementById('providerTriggerText').textContent = selectedProvider;
+
+      menu.innerHTML = Object.keys(PRESETS).map((prov) => {
+        const isSel = prov === selectedProvider;
+        return `
+          <button type="button" class="dropdown-option ${isSel ? 'selected' : ''}" onclick="selectProvider('${prov}')">
+            <span>${escapeHtml(prov)}</span>
+            <span>${isSel ? '✓' : ''}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectProvider(prov) {
+      renderProviderDropdown(prov);
+      closeAllDropdowns();
+      const preset = PRESETS[prov];
+      if (!preset) return;
+      document.getElementById('annualRate').value = preset.rate;
+      document.getElementById('withholdingTax').value = preset.tax;
+      document.getElementById('eligibleCap').value = preset.cap;
+      document.getElementById('interestEnabled').checked = preset.enabled;
+      renderScheduleDropdown(preset.schedule);
+      toggleInterestFields();
+      updateLivePreview();
+    }
+
+    function renderScheduleDropdown(selectedSched) {
+      document.getElementById('creditingSchedule').value = selectedSched;
+      document.getElementById('scheduleTriggerText').textContent = selectedSched;
+      document.getElementById('scheduleMenu').innerHTML = SCHEDULES.map((s) => {
+        const isSel = s === selectedSched;
+        return `
+          <button type="button" class="dropdown-option ${isSel ? 'selected' : ''}" onclick="selectSchedule('${s}')">
+            <span>${s}</span>
+            <span>${isSel ? '✓' : ''}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectSchedule(s) {
+      renderScheduleDropdown(s);
+      closeAllDropdowns();
+    }
+
+    function toggleInterestFields() {
+      const enabled = document.getElementById('interestEnabled').checked;
+      document.getElementById('interestFields').style.display = enabled ? 'block' : 'none';
+      updateLivePreview();
+    }
+
+    function updateLivePreview() {
+      const tempWallet = {
+        balance: parseFloat(document.getElementById('recordedBalance').value) || 0,
+        interestEnabled: document.getElementById('interestEnabled').checked,
+        annualRate: parseFloat(document.getElementById('annualRate').value) || 0,
+        withholdingTax: parseFloat(document.getElementById('withholdingTax').value) || 0,
+        eligibleCap: parseFloat(document.getElementById('eligibleCap').value) || 0
+      };
+      const res = calculateNetInterest(tempWallet);
+      document.getElementById('liveProjectionPreview').textContent =
+        `Net Daily: +${formatPHPAlways(res.daily)} • Net Yearly: +${formatPHPAlways(res.yearly)}`;
+    }
+
+    function openWalletModal(walletId = '') {
+      document.getElementById('editWalletId').value = walletId;
+      if (walletId) {
+        const w = getWallets().find((item) => item.id === walletId);
+        if (!w) return;
+        document.getElementById('walletModalTitle').textContent = 'Edit Virtual Wallet';
+        renderProviderDropdown(w.provider);
+        document.getElementById('walletLabel').value = w.label;
+        document.getElementById('recordedBalance').value = w.balance;
+        document.getElementById('interestEnabled').checked = w.interestEnabled;
+        document.getElementById('annualRate').value = w.annualRate;
+        document.getElementById('withholdingTax').value = w.withholdingTax;
+        document.getElementById('eligibleCap').value = w.eligibleCap;
+        renderScheduleDropdown(w.creditingSchedule || 'Monthly');
+      } else {
+        document.getElementById('walletModalTitle').textContent = 'Add Virtual Wallet';
+        document.getElementById('walletLabel').value = '';
+        document.getElementById('recordedBalance').value = '';
+        selectProvider('MariBank');
+      }
+      toggleInterestFields();
+      updateLivePreview();
+      openModal('walletModal');
+    }
+
+    function saveWallet() {
+      const id = document.getElementById('editWalletId').value;
+      const provider = document.getElementById('providerSelect').value;
+      const label = document.getElementById('walletLabel').value.trim() || provider;
+      const balance = parseFloat(document.getElementById('recordedBalance').value) || 0;
+      const interestEnabled = document.getElementById('interestEnabled').checked;
+      const annualRate = parseFloat(document.getElementById('annualRate').value) || 0;
+      const withholdingTax = parseFloat(document.getElementById('withholdingTax').value) || 0;
+      const eligibleCap = parseFloat(document.getElementById('eligibleCap').value) || 0;
+      const creditingSchedule = document.getElementById('creditingSchedule').value;
+
+      const wallets = getWallets();
+      if (id) {
+        const idx = wallets.findIndex((w) => w.id === id);
+        if (idx !== -1) {
+          wallets[idx] = { id, provider, label, balance, interestEnabled, annualRate, withholdingTax, eligibleCap, creditingSchedule };
+          addTransactionRecord({
+            id: 'tx_' + Date.now(),
+            type: 'transfer',
+            title: `Updated ${label}`,
+            category: 'Wallet',
+            walletLabel: formatPHPAlways(balance),
+            amount: 0,
+            date: new Date().toISOString().slice(0, 10)
+          });
+        }
+      } else {
+        wallets.push({
+          id: 'w_' + Date.now(),
+          provider,
+          label,
+          balance,
+          interestEnabled,
+          annualRate,
+          withholdingTax,
+          eligibleCap,
+          creditingSchedule
+        });
+        addTransactionRecord({
+          id: 'tx_' + Date.now(),
+          type: 'income',
+          title: `Added ${label}`,
+          category: provider,
+          walletLabel: label,
+          amount: balance,
+          date: new Date().toISOString().slice(0, 10)
+        });
+      }
+
+      setWallets(wallets);
+      closeModal('walletModal');
+      renderApp();
+    }
+
+    function deleteWallet(id) {
+      const wallets = getWallets();
+      const target = wallets.find((w) => w.id === id);
+      if (!target) return;
+      if (!confirm(`Delete "${target.label}"?`)) return;
+      setWallets(wallets.filter((w) => w.id !== id));
+      renderApp();
+    }
+
+    /* Transfer Between Wallets Logic (With Anchored Liquid Glass Dropdowns) */
+    function renderTransferDropdowns(fromId, toId) {
+      const wallets = getWallets();
+      const fromW = wallets.find((w) => w.id === fromId) || wallets[0];
+      const toW = wallets.find((w) => w.id === toId) || wallets[1] || wallets[0];
+
+      document.getElementById('fromWalletId').value = fromW.id;
+      document.getElementById('fromWalletDot').style.background = (PRESETS[fromW.provider] || { color: '#2D4232' }).color;
+      document.getElementById('fromWalletLabel').textContent = `${fromW.label} (${formatPHPAlways(fromW.balance)})`;
+
+      document.getElementById('toWalletId').value = toW.id;
+      document.getElementById('toWalletDot').style.background = (PRESETS[toW.provider] || { color: '#2D4232' }).color;
+      document.getElementById('toWalletLabel').textContent = `${toW.label} (${formatPHPAlways(toW.balance)})`;
+
+      document.getElementById('fromWalletMenu').innerHTML = wallets.map((w) => {
+        const isSel = w.id === fromW.id;
+        return `
+          <button type="button" class="dropdown-option ${isSel ? 'selected' : ''}" onclick="selectTransferSide('from', '${w.id}')">
+            <span>${escapeHtml(w.label)} (${formatPHPAlways(w.balance)})</span>
+            <span>${isSel ? '✓' : ''}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('toWalletMenu').innerHTML = wallets.map((w) => {
+        const isSel = w.id === toW.id;
+        return `
+          <button type="button" class="dropdown-option ${isSel ? 'selected' : ''}" onclick="selectTransferSide('to', '${w.id}')">
+            <span>${escapeHtml(w.label)} (${formatPHPAlways(w.balance)})</span>
+            <span>${isSel ? '✓' : ''}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectTransferSide(side, id) {
+      const curFrom = side === 'from' ? id : document.getElementById('fromWalletId').value;
+      const curTo = side === 'to' ? id : document.getElementById('toWalletId').value;
+      renderTransferDropdowns(curFrom, curTo);
+      closeAllDropdowns();
+    }
+
+    function openTransferModal() {
+      const wallets = getWallets();
+      if (wallets.length < 2) {
+        alert('Add at least 2 wallets first to transfer funds.');
+        return;
+      }
+      renderTransferDropdowns(wallets[0].id, wallets[1].id);
+      document.getElementById('transferAmount').value = '';
+      setActiveDock('dockTransfer');
+      openModal('transferModal');
+    }
+
+    function executeTransfer() {
+      const fromId = document.getElementById('fromWalletId').value;
+      const toId = document.getElementById('toWalletId').value;
+      const amount = parseFloat(document.getElementById('transferAmount').value) || 0;
+
+      if (fromId === toId) {
+        alert('Please choose two different wallets.');
+        return;
+      }
+      if (amount <= 0) {
+        alert('Enter a valid transfer amount.');
+        return;
+      }
+
+      const wallets = getWallets();
+      const fromW = wallets.find((w) => w.id === fromId);
+      const toW = wallets.find((w) => w.id === toId);
+      if (!fromW || !toW) return;
+
+      if (fromW.balance < amount) {
+        alert(`Insufficient balance in ${fromW.label}.`);
+        return;
+      }
+
+      fromW.balance = Number((fromW.balance - amount).toFixed(2));
+      toW.balance = Number((toW.balance + amount).toFixed(2));
+
+      setWallets(wallets);
+      addTransactionRecord({
+        id: 'tx_' + Date.now(),
+        type: 'transfer',
+        title: `${fromW.label} → ${toW.label}`,
+        category: 'Transfer',
+        walletLabel: 'Internal',
+        amount,
+        date: new Date().toISOString().slice(0, 10)
+      });
+
+      closeModal('transferModal');
+      renderApp();
+    }
+
+    /* JSON Backup & Restore */
+    function buildBackupPayload() {
+      const records = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        records[key] = localStorage.getItem(key);
+      }
+      return JSON.stringify({
+        app: 'Finora',
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        data: records
+      }, null, 2);
+    }
+
+    async function exportFinoraBackup() {
+      try {
+        const jsonString = buildBackupPayload();
+        const dateStamp = new Date().toISOString().slice(0, 10);
+        const fileName = `finora-backup-${dateStamp}.json`;
+        const blob = new Blob([jsonString], { type: 'application/json' });
+        const file = new File([blob], fileName, { type: 'application/json' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: 'Finora Backup'
+          });
+          return;
+        }
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          alert('Export failed: ' + err.message);
+        }
+      }
+    }
+
+    async function copyFinoraBackup() {
+      try {
+        await navigator.clipboard.writeText(buildBackupPayload());
+        alert('Backup JSON copied to clipboard! Paste it into Notes or Google Keep to save.');
+      } catch (err) {
+        alert('Could not copy backup: ' + err.message);
+      }
+    }
+
+    function importFinoraBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || parsed.app !== 'Finora' || typeof parsed.data !== 'object') {
+            alert('Invalid backup file. Please select a valid Finora JSON backup.');
+            return;
+          }
+
+          const confirmed = confirm(
+            `Restore backup from ${parsed.exportedAt ? parsed.exportedAt.slice(0, 10) : 'file'}? This will replace your current records.`
+          );
+          if (!confirmed) return;
+
+          localStorage.clear();
+          Object.entries(parsed.data).forEach(([key, value]) => {
+            localStorage.setItem(key, value);
+          });
+
+          alert('Backup restored successfully!');
+          location.reload();
+        } catch (err) {
+          alert('Could not read JSON file: ' + err.message);
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* Register Offline Service Worker */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+
+    renderApp();
+  </script>
+</body>
+</html>
